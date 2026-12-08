@@ -1,0 +1,18 @@
+{
+  "id": "synthetic-not-history",
+  "acceptPointApproximation": true,
+  "points": {
+    "SJ:康居": [
+      0,
+      0
+    ],
+    "SJ:奄蔡": [
+      -1,
+      1
+    ]
+  },
+  "routeLengthsLi": {
+    "HS435": 560
+  },
+  "notes": "非历史定位"
+}

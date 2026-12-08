@@ -1,0 +1,2789 @@
+{
+  "version": "0.1.0",
+  "base": "6576fd2d0378a47b85e9732676384250c0421903",
+  "counts": {
+    "evidence": 1672,
+    "placeholders": 8,
+    "populated": 1664,
+    "entityRecords": 96,
+    "normalizedEvidence": 199,
+    "indexOnly": 1465,
+    "directionRelations": 90,
+    "metricRouteCandidates": 41,
+    "metricDeferred": 144,
+    "orderedRoutes": 3,
+    "nodes": 196,
+    "edges": 234,
+    "anchorTests": 72,
+    "anchorConflicts": 36,
+    "alternatePathConflicts": 48,
+    "pairDisagreements": 7,
+    "axisCycles": 0
+  },
+  "audit": {
+    "matched": 0,
+    "notLoaded": 1468,
+    "mismatch": [],
+    "unanchored": 196,
+    "placeholders": [
+      "R001",
+      "R002",
+      "R003",
+      "R004",
+      "R005",
+      "R006",
+      "R007",
+      "R008"
+    ]
+  },
+  "metricDeferred": [
+    "HS057",
+    "HS058",
+    "HS068",
+    "HS069",
+    "HS072",
+    "HS074",
+    "HS090",
+    "HS092",
+    "HS098",
+    "HS100",
+    "HS102",
+    "HS104",
+    "HS106",
+    "HS108",
+    "HS110",
+    "HS112",
+    "HS114",
+    "HS116",
+    "HS118",
+    "HS120",
+    "HS145",
+    "HS147",
+    "HS149",
+    "HS151",
+    "HS153",
+    "HS155",
+    "HS157",
+    "HS159",
+    "HS172",
+    "HS173",
+    "HS191",
+    "HS192",
+    "HS194",
+    "HS195",
+    "HS198",
+    "HS199",
+    "HS201",
+    "HS202",
+    "HS254",
+    "HS279",
+    "HS296",
+    "HS299",
+    "HS316",
+    "HS317",
+    "HS319",
+    "HS320",
+    "HS322",
+    "HS323",
+    "HS325",
+    "HS326",
+    "HS328",
+    "HS329",
+    "HS332",
+    "HS336",
+    "HS339",
+    "HS360",
+    "HS361",
+    "HS363",
+    "HS364",
+    "HS366",
+    "HS367",
+    "HS369",
+    "HS370",
+    "HS372",
+    "HS373",
+    "HS375",
+    "HS378",
+    "HS379",
+    "HS409",
+    "HS411",
+    "HS412",
+    "HS419",
+    "HS421",
+    "HS432",
+    "HS434",
+    "HS445",
+    "HS447",
+    "HS452",
+    "HS454",
+    "HS461",
+    "HS463",
+    "HS464",
+    "HS554",
+    "HS555",
+    "HS558",
+    "HS559",
+    "HS562",
+    "HS563",
+    "HS570",
+    "HS582",
+    "HS588",
+    "HS632",
+    "HS633",
+    "HS636",
+    "HS637",
+    "HS640",
+    "HS641",
+    "HS652",
+    "HS655",
+    "HS658",
+    "HS661",
+    "HS664",
+    "HS669",
+    "HS680",
+    "HS681",
+    "HS684",
+    "HS687",
+    "HS688",
+    "HS692",
+    "HS693",
+    "HS697",
+    "HS698",
+    "HS704",
+    "HS707",
+    "HS723",
+    "HS725",
+    "HS729",
+    "HS731",
+    "HHS058",
+    "HHS059",
+    "HHS072",
+    "HHS073",
+    "HHS084",
+    "HHS085",
+    "HHS105",
+    "HHS114",
+    "HHS115",
+    "HHS139",
+    "HHS146",
+    "HHS217",
+    "HHS218",
+    "HHS313",
+    "HHS415",
+    "HHS416",
+    "HHS454",
+    "HHS455",
+    "HHS478",
+    "HHS479",
+    "HHS507",
+    "HHS508",
+    "HHS519",
+    "HHS520",
+    "HHS525",
+    "HHS526"
+  ],
+  "anchorChecks": [
+    {
+      "id": "HS073",
+      "layer": "HS",
+      "a": "鄯善",
+      "b": "山国",
+      "anchor": "chang_an_li",
+      "distances": [
+        6100,
+        7170
+      ],
+      "route": 1365,
+      "diff": 1070,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS073",
+        "HS-C002.chang_an_li",
+        "HS-C049.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS096",
+      "layer": "HS",
+      "a": "且末",
+      "b": "精绝",
+      "anchor": "chang_an_li",
+      "distances": [
+        6820,
+        8820
+      ],
+      "route": 2000,
+      "diff": 2000,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS096",
+        "HS-C003.chang_an_li",
+        "HS-C005.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS096",
+      "layer": "HS",
+      "a": "且末",
+      "b": "精绝",
+      "anchor": "protectorate_li",
+      "distances": [
+        2258,
+        2723
+      ],
+      "route": 2000,
+      "diff": 465,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS096",
+        "HS-C003.protectorate_li",
+        "HS-C005.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS125",
+      "layer": "HS",
+      "a": "精绝",
+      "b": "扜弥",
+      "anchor": "chang_an_li",
+      "distances": [
+        8820,
+        9280
+      ],
+      "route": 460,
+      "diff": 460,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS125",
+        "HS-C005.chang_an_li",
+        "HS-C007.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS125",
+      "layer": "HS",
+      "a": "精绝",
+      "b": "扜弥",
+      "anchor": "protectorate_li",
+      "distances": [
+        2723,
+        3553
+      ],
+      "route": 460,
+      "diff": 830,
+      "excess": 370,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS125",
+        "HS-C005.protectorate_li",
+        "HS-C007.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS133",
+      "layer": "HS",
+      "a": "扜弥",
+      "b": "于阗",
+      "anchor": "chang_an_li",
+      "distances": [
+        9280,
+        9670
+      ],
+      "route": 390,
+      "diff": 390,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS133",
+        "HS-C007.chang_an_li",
+        "HS-C009.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS133",
+      "layer": "HS",
+      "a": "扜弥",
+      "b": "于阗",
+      "anchor": "protectorate_li",
+      "distances": [
+        3553,
+        3947
+      ],
+      "route": 390,
+      "diff": 394,
+      "excess": 4,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS133",
+        "HS-C007.protectorate_li",
+        "HS-C009.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS143",
+      "layer": "HS",
+      "a": "于阗",
+      "b": "皮山",
+      "anchor": "chang_an_li",
+      "distances": [
+        9670,
+        10050
+      ],
+      "route": 380,
+      "diff": 380,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS143",
+        "HS-C009.chang_an_li",
+        "HS-C010.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS143",
+      "layer": "HS",
+      "a": "于阗",
+      "b": "皮山",
+      "anchor": "protectorate_li",
+      "distances": [
+        3947,
+        4292
+      ],
+      "route": 380,
+      "diff": 345,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS143",
+        "HS-C009.protectorate_li",
+        "HS-C010.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS160",
+      "layer": "HS",
+      "a": "皮山",
+      "b": "乌秅",
+      "anchor": "chang_an_li",
+      "distances": [
+        10050,
+        9950
+      ],
+      "route": 1340,
+      "diff": 100,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS160",
+        "HS-C010.chang_an_li",
+        "HS-C011.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS160",
+      "layer": "HS",
+      "a": "皮山",
+      "b": "乌秅",
+      "anchor": "protectorate_li",
+      "distances": [
+        4292,
+        4892
+      ],
+      "route": 1340,
+      "diff": 600,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS160",
+        "HS-C010.protectorate_li",
+        "HS-C011.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS162",
+      "layer": "HS",
+      "a": "皮山",
+      "b": "姑墨",
+      "anchor": "chang_an_li",
+      "distances": [
+        10050,
+        8150
+      ],
+      "route": 1450,
+      "diff": 1900,
+      "excess": 450,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS162",
+        "HS-C010.chang_an_li",
+        "HS-C032.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS162",
+      "layer": "HS",
+      "a": "皮山",
+      "b": "姑墨",
+      "anchor": "protectorate_li",
+      "distances": [
+        4292,
+        2021
+      ],
+      "route": 1450,
+      "diff": 2271,
+      "excess": 821,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS162",
+        "HS-C010.protectorate_li",
+        "HS-C032.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS164",
+      "layer": "HS",
+      "a": "皮山",
+      "b": "莎车",
+      "anchor": "chang_an_li",
+      "distances": [
+        10050,
+        9950
+      ],
+      "route": 380,
+      "diff": 100,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS164",
+        "HS-C010.chang_an_li",
+        "HS-C028.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS164",
+      "layer": "HS",
+      "a": "皮山",
+      "b": "莎车",
+      "anchor": "protectorate_li",
+      "distances": [
+        4292,
+        4746
+      ],
+      "route": 380,
+      "diff": 454,
+      "excess": 74,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS164",
+        "HS-C010.protectorate_li",
+        "HS-C028.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS185",
+      "layer": "HS",
+      "a": "蒲犁",
+      "b": "莎车",
+      "anchor": "chang_an_li",
+      "distances": [
+        9550,
+        9950
+      ],
+      "route": 540,
+      "diff": 400,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS185",
+        "HS-C013.chang_an_li",
+        "HS-C028.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS185",
+      "layer": "HS",
+      "a": "蒲犁",
+      "b": "莎车",
+      "anchor": "protectorate_li",
+      "distances": [
+        5396,
+        4746
+      ],
+      "route": 540,
+      "diff": 650,
+      "excess": 110,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS185",
+        "HS-C013.protectorate_li",
+        "HS-C028.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS186",
+      "layer": "HS",
+      "a": "蒲犁",
+      "b": "疏勒",
+      "anchor": "chang_an_li",
+      "distances": [
+        9550,
+        9350
+      ],
+      "route": 550,
+      "diff": 200,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS186",
+        "HS-C013.chang_an_li",
+        "HS-C029.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS186",
+      "layer": "HS",
+      "a": "蒲犁",
+      "b": "疏勒",
+      "anchor": "protectorate_li",
+      "distances": [
+        5396,
+        2210
+      ],
+      "route": 550,
+      "diff": 3186,
+      "excess": 2636,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS186",
+        "HS-C013.protectorate_li",
+        "HS-C029.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS188",
+      "layer": "HS",
+      "a": "蒲犁",
+      "b": "无雷",
+      "anchor": "chang_an_li",
+      "distances": [
+        9550,
+        9950
+      ],
+      "route": 540,
+      "diff": 400,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS188",
+        "HS-C013.chang_an_li",
+        "HS-C015.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS188",
+      "layer": "HS",
+      "a": "蒲犁",
+      "b": "无雷",
+      "anchor": "protectorate_li",
+      "distances": [
+        5396,
+        2465
+      ],
+      "route": 540,
+      "diff": 2931,
+      "excess": 2391,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS188",
+        "HS-C013.protectorate_li",
+        "HS-C015.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS205",
+      "layer": "HS",
+      "a": "依耐",
+      "b": "莎车",
+      "anchor": "chang_an_li",
+      "distances": [
+        10150,
+        9950
+      ],
+      "route": 540,
+      "diff": 200,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS205",
+        "HS-C014.chang_an_li",
+        "HS-C028.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS205",
+      "layer": "HS",
+      "a": "依耐",
+      "b": "莎车",
+      "anchor": "protectorate_li",
+      "distances": [
+        2730,
+        4746
+      ],
+      "route": 540,
+      "diff": 2016,
+      "excess": 1476,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS205",
+        "HS-C014.protectorate_li",
+        "HS-C028.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS206",
+      "layer": "HS",
+      "a": "依耐",
+      "b": "无雷",
+      "anchor": "chang_an_li",
+      "distances": [
+        10150,
+        9950
+      ],
+      "route": 540,
+      "diff": 200,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS206",
+        "HS-C014.chang_an_li",
+        "HS-C015.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS206",
+      "layer": "HS",
+      "a": "依耐",
+      "b": "无雷",
+      "anchor": "protectorate_li",
+      "distances": [
+        2730,
+        2465
+      ],
+      "route": 540,
+      "diff": 265,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS206",
+        "HS-C014.protectorate_li",
+        "HS-C015.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS207",
+      "layer": "HS",
+      "a": "依耐",
+      "b": "疏勒",
+      "anchor": "chang_an_li",
+      "distances": [
+        10150,
+        9350
+      ],
+      "route": 650,
+      "diff": 800,
+      "excess": 150,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS207",
+        "HS-C014.chang_an_li",
+        "HS-C029.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS207",
+      "layer": "HS",
+      "a": "依耐",
+      "b": "疏勒",
+      "anchor": "protectorate_li",
+      "distances": [
+        2730,
+        2210
+      ],
+      "route": 650,
+      "diff": 520,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS207",
+        "HS-C014.protectorate_li",
+        "HS-C029.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS210",
+      "layer": "HS",
+      "a": "无雷",
+      "b": "蒲犁",
+      "anchor": "chang_an_li",
+      "distances": [
+        9950,
+        9550
+      ],
+      "route": 540,
+      "diff": 400,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS210",
+        "HS-C015.chang_an_li",
+        "HS-C013.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS210",
+      "layer": "HS",
+      "a": "无雷",
+      "b": "蒲犁",
+      "anchor": "protectorate_li",
+      "distances": [
+        2465,
+        5396
+      ],
+      "route": 540,
+      "diff": 2931,
+      "excess": 2391,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS210",
+        "HS-C015.protectorate_li",
+        "HS-C013.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS217",
+      "layer": "HS",
+      "a": "难兜",
+      "b": "无雷",
+      "anchor": "chang_an_li",
+      "distances": [
+        10150,
+        9950
+      ],
+      "route": 340,
+      "diff": 200,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS217",
+        "HS-C016.chang_an_li",
+        "HS-C015.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS217",
+      "layer": "HS",
+      "a": "难兜",
+      "b": "无雷",
+      "anchor": "protectorate_li",
+      "distances": [
+        2850,
+        2465
+      ],
+      "route": 340,
+      "diff": 385,
+      "excess": 45,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS217",
+        "HS-C016.protectorate_li",
+        "HS-C015.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS218",
+      "layer": "HS",
+      "a": "难兜",
+      "b": "罽宾",
+      "anchor": "chang_an_li",
+      "distances": [
+        10150,
+        12200
+      ],
+      "route": 330,
+      "diff": 2050,
+      "excess": 1720,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS218",
+        "HS-C016.chang_an_li",
+        "HS-C017.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS218",
+      "layer": "HS",
+      "a": "难兜",
+      "b": "罽宾",
+      "anchor": "protectorate_li",
+      "distances": [
+        2850,
+        6840
+      ],
+      "route": 330,
+      "diff": 3990,
+      "excess": 3660,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS218",
+        "HS-C016.protectorate_li",
+        "HS-C017.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS226",
+      "layer": "HS",
+      "a": "罽宾",
+      "b": "乌秅",
+      "anchor": "chang_an_li",
+      "distances": [
+        12200,
+        9950
+      ],
+      "route": 2250,
+      "diff": 2250,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS226",
+        "HS-C017.chang_an_li",
+        "HS-C011.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS226",
+      "layer": "HS",
+      "a": "罽宾",
+      "b": "乌秅",
+      "anchor": "protectorate_li",
+      "distances": [
+        6840,
+        4892
+      ],
+      "route": 2250,
+      "diff": 1948,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS226",
+        "HS-C017.protectorate_li",
+        "HS-C011.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS380",
+      "layer": "HS",
+      "a": "大宛",
+      "b": "大月氏",
+      "anchor": "chang_an_li",
+      "distances": [
+        12550,
+        11600
+      ],
+      "route": 690,
+      "diff": 950,
+      "excess": 260,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS380",
+        "HS-C024.chang_an_li",
+        "HS-C021.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS380",
+      "layer": "HS",
+      "a": "大宛",
+      "b": "大月氏",
+      "anchor": "protectorate_li",
+      "distances": [
+        4031,
+        4740
+      ],
+      "route": 690,
+      "diff": 709,
+      "excess": 19,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS380",
+        "HS-C024.protectorate_li",
+        "HS-C021.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS413",
+      "layer": "HS",
+      "a": "休循",
+      "b": "大宛",
+      "anchor": "chang_an_li",
+      "distances": [
+        10210,
+        12550
+      ],
+      "route": 920,
+      "diff": 2340,
+      "excess": 1420,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS413",
+        "HS-C026.chang_an_li",
+        "HS-C024.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS413",
+      "layer": "HS",
+      "a": "休循",
+      "b": "大宛",
+      "anchor": "protectorate_li",
+      "distances": [
+        3121,
+        4031
+      ],
+      "route": 920,
+      "diff": 910,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS413",
+        "HS-C026.protectorate_li",
+        "HS-C024.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS414",
+      "layer": "HS",
+      "a": "休循",
+      "b": "大月氏",
+      "anchor": "chang_an_li",
+      "distances": [
+        10210,
+        11600
+      ],
+      "route": 1610,
+      "diff": 1390,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS414",
+        "HS-C026.chang_an_li",
+        "HS-C021.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS414",
+      "layer": "HS",
+      "a": "休循",
+      "b": "大月氏",
+      "anchor": "protectorate_li",
+      "distances": [
+        3121,
+        4740
+      ],
+      "route": 1610,
+      "diff": 1619,
+      "excess": 9,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS414",
+        "HS-C026.protectorate_li",
+        "HS-C021.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS426",
+      "layer": "HS",
+      "a": "捐毒",
+      "b": "大宛",
+      "anchor": "chang_an_li",
+      "distances": [
+        9860,
+        12550
+      ],
+      "route": 1030,
+      "diff": 2690,
+      "excess": 1660,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS426",
+        "HS-C027.chang_an_li",
+        "HS-C024.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS426",
+      "layer": "HS",
+      "a": "捐毒",
+      "b": "大宛",
+      "anchor": "protectorate_li",
+      "distances": [
+        2861,
+        4031
+      ],
+      "route": 1030,
+      "diff": 1170,
+      "excess": 140,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS426",
+        "HS-C027.protectorate_li",
+        "HS-C024.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS435",
+      "layer": "HS",
+      "a": "莎车",
+      "b": "疏勒",
+      "anchor": "chang_an_li",
+      "distances": [
+        9950,
+        9350
+      ],
+      "route": 560,
+      "diff": 600,
+      "excess": 40,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS435",
+        "HS-C028.chang_an_li",
+        "HS-C029.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS435",
+      "layer": "HS",
+      "a": "莎车",
+      "b": "疏勒",
+      "anchor": "protectorate_li",
+      "distances": [
+        4746,
+        2210
+      ],
+      "route": 560,
+      "diff": 2536,
+      "excess": 1976,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS435",
+        "HS-C028.protectorate_li",
+        "HS-C029.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS436",
+      "layer": "HS",
+      "a": "莎车",
+      "b": "蒲犁",
+      "anchor": "chang_an_li",
+      "distances": [
+        9950,
+        9550
+      ],
+      "route": 740,
+      "diff": 400,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS436",
+        "HS-C028.chang_an_li",
+        "HS-C013.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS436",
+      "layer": "HS",
+      "a": "莎车",
+      "b": "蒲犁",
+      "anchor": "protectorate_li",
+      "distances": [
+        4746,
+        5396
+      ],
+      "route": 740,
+      "diff": 650,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS436",
+        "HS-C028.protectorate_li",
+        "HS-C013.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS448",
+      "layer": "HS",
+      "a": "疏勒",
+      "b": "莎车",
+      "anchor": "chang_an_li",
+      "distances": [
+        9350,
+        9950
+      ],
+      "route": 560,
+      "diff": 600,
+      "excess": 40,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS448",
+        "HS-C029.chang_an_li",
+        "HS-C028.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS448",
+      "layer": "HS",
+      "a": "疏勒",
+      "b": "莎车",
+      "anchor": "protectorate_li",
+      "distances": [
+        2210,
+        4746
+      ],
+      "route": 560,
+      "diff": 2536,
+      "excess": 1976,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS448",
+        "HS-C029.protectorate_li",
+        "HS-C028.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS456",
+      "layer": "HS",
+      "a": "尉头",
+      "b": "捐毒",
+      "anchor": "chang_an_li",
+      "distances": [
+        8650,
+        9860
+      ],
+      "route": 1314,
+      "diff": 1210,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS456",
+        "HS-C030.chang_an_li",
+        "HS-C027.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS456",
+      "layer": "HS",
+      "a": "尉头",
+      "b": "捐毒",
+      "anchor": "protectorate_li",
+      "distances": [
+        1411,
+        2861
+      ],
+      "route": 1314,
+      "diff": 1450,
+      "excess": 136,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS456",
+        "HS-C030.protectorate_li",
+        "HS-C027.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS567",
+      "layer": "HS",
+      "a": "姑墨",
+      "b": "龟兹",
+      "anchor": "chang_an_li",
+      "distances": [
+        8150,
+        7480
+      ],
+      "route": 670,
+      "diff": 670,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS567",
+        "HS-C032.chang_an_li",
+        "HS-C034.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS567",
+      "layer": "HS",
+      "a": "姑墨",
+      "b": "龟兹",
+      "anchor": "protectorate_li",
+      "distances": [
+        2021,
+        350
+      ],
+      "route": 670,
+      "diff": 1671,
+      "excess": 1001,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS567",
+        "HS-C032.protectorate_li",
+        "HS-C034.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS569",
+      "layer": "HS",
+      "a": "温宿",
+      "b": "尉头",
+      "anchor": "chang_an_li",
+      "distances": [
+        8350,
+        8650
+      ],
+      "route": 300,
+      "diff": 300,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS569",
+        "HS-C033.chang_an_li",
+        "HS-C030.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS569",
+      "layer": "HS",
+      "a": "温宿",
+      "b": "尉头",
+      "anchor": "protectorate_li",
+      "distances": [
+        2380,
+        1411
+      ],
+      "route": 300,
+      "diff": 969,
+      "excess": 669,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS569",
+        "HS-C033.protectorate_li",
+        "HS-C030.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS572",
+      "layer": "HS",
+      "a": "温宿",
+      "b": "姑墨",
+      "anchor": "chang_an_li",
+      "distances": [
+        8350,
+        8150
+      ],
+      "route": 270,
+      "diff": 200,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS572",
+        "HS-C033.chang_an_li",
+        "HS-C032.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS572",
+      "layer": "HS",
+      "a": "温宿",
+      "b": "姑墨",
+      "anchor": "protectorate_li",
+      "distances": [
+        2380,
+        2021
+      ],
+      "route": 270,
+      "diff": 359,
+      "excess": 89,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS572",
+        "HS-C033.protectorate_li",
+        "HS-C032.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS590",
+      "layer": "HS",
+      "a": "龟兹",
+      "b": "尉犁",
+      "anchor": "chang_an_li",
+      "distances": [
+        7480,
+        6750
+      ],
+      "route": 650,
+      "diff": 730,
+      "excess": 80,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS590",
+        "HS-C034.chang_an_li",
+        "HS-C035.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS590",
+      "layer": "HS",
+      "a": "龟兹",
+      "b": "尉犁",
+      "anchor": "protectorate_li",
+      "distances": [
+        350,
+        300
+      ],
+      "route": 650,
+      "diff": 50,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS590",
+        "HS-C034.protectorate_li",
+        "HS-C035.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS644",
+      "layer": "HS",
+      "a": "危须",
+      "b": "焉耆",
+      "anchor": "chang_an_li",
+      "distances": [
+        7290,
+        7300
+      ],
+      "route": 100,
+      "diff": 10,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS644",
+        "HS-C036.chang_an_li",
+        "HS-C037.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS644",
+      "layer": "HS",
+      "a": "危须",
+      "b": "焉耆",
+      "anchor": "protectorate_li",
+      "distances": [
+        500,
+        400
+      ],
+      "route": 100,
+      "diff": 100,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS644",
+        "HS-C036.protectorate_li",
+        "HS-C037.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS646",
+      "layer": "HS",
+      "a": "焉耆",
+      "b": "尉犁",
+      "anchor": "chang_an_li",
+      "distances": [
+        7300,
+        6750
+      ],
+      "route": 100,
+      "diff": 550,
+      "excess": 450,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS646",
+        "HS-C037.chang_an_li",
+        "HS-C035.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS646",
+      "layer": "HS",
+      "a": "焉耆",
+      "b": "尉犁",
+      "anchor": "protectorate_li",
+      "distances": [
+        400,
+        300
+      ],
+      "route": 100,
+      "diff": 100,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS646",
+        "HS-C037.protectorate_li",
+        "HS-C035.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS708",
+      "layer": "HS",
+      "a": "狐胡",
+      "b": "焉耆",
+      "anchor": "chang_an_li",
+      "distances": [
+        8200,
+        7300
+      ],
+      "route": 770,
+      "diff": 900,
+      "excess": 130,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS708",
+        "HS-C048.chang_an_li",
+        "HS-C037.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS708",
+      "layer": "HS",
+      "a": "狐胡",
+      "b": "焉耆",
+      "anchor": "protectorate_li",
+      "distances": [
+        1147,
+        400
+      ],
+      "route": 770,
+      "diff": 747,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS708",
+        "HS-C048.protectorate_li",
+        "HS-C037.protectorate_li"
+      ]
+    },
+    {
+      "id": "HS713",
+      "layer": "HS",
+      "a": "山国",
+      "b": "尉犁",
+      "anchor": "chang_an_li",
+      "distances": [
+        7170,
+        6750
+      ],
+      "route": 240,
+      "diff": 420,
+      "excess": 180,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS713",
+        "HS-C049.chang_an_li",
+        "HS-C035.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS714",
+      "layer": "HS",
+      "a": "山国",
+      "b": "焉耆",
+      "anchor": "chang_an_li",
+      "distances": [
+        7170,
+        7300
+      ],
+      "route": 160,
+      "diff": 130,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS714",
+        "HS-C049.chang_an_li",
+        "HS-C037.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS715",
+      "layer": "HS",
+      "a": "山国",
+      "b": "危须",
+      "anchor": "chang_an_li",
+      "distances": [
+        7170,
+        7290
+      ],
+      "route": 260,
+      "diff": 120,
+      "excess": 0,
+      "state": "necessary_condition_pass",
+      "evidence": [
+        "HS715",
+        "HS-C049.chang_an_li",
+        "HS-C036.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS726",
+      "layer": "HS",
+      "a": "车师前国",
+      "b": "焉耆",
+      "anchor": "chang_an_li",
+      "distances": [
+        8150,
+        7300
+      ],
+      "route": 835,
+      "diff": 850,
+      "excess": 15,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS726",
+        "HS-C050.chang_an_li",
+        "HS-C037.chang_an_li"
+      ]
+    },
+    {
+      "id": "HS726",
+      "layer": "HS",
+      "a": "车师前国",
+      "b": "焉耆",
+      "anchor": "protectorate_li",
+      "distances": [
+        1807,
+        400
+      ],
+      "route": 835,
+      "diff": 1407,
+      "excess": 572,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HS726",
+        "HS-C050.protectorate_li",
+        "HS-C037.protectorate_li"
+      ]
+    },
+    {
+      "id": "HHS082",
+      "layer": "HHS",
+      "a": "拘弥",
+      "b": "于阗",
+      "anchor": "luoyang_li",
+      "distances": [
+        12800,
+        11700
+      ],
+      "route": 390,
+      "diff": 1100,
+      "excess": 710,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HHS082",
+        "HHS-C001.luoyang_li",
+        "HHS-C002.luoyang_li"
+      ]
+    },
+    {
+      "id": "HHS082",
+      "layer": "HHS",
+      "a": "拘弥",
+      "b": "于阗",
+      "anchor": "changshi_li",
+      "distances": [
+        4900,
+        5300
+      ],
+      "route": 390,
+      "diff": 400,
+      "excess": 10,
+      "state": "conditional_conflict",
+      "evidence": [
+        "HHS082",
+        "HHS-C001.changshi_li",
+        "HHS-C002.changshi_li"
+      ]
+    }
+  ],
+  "pairDisagreements": [
+    {
+      "pair": [
+        "SJ",
+        "大宛",
+        "康居"
+      ],
+      "items": [
+        {
+          "id": "R011",
+          "bearing": "北"
+        },
+        {
+          "id": "R029",
+          "bearing": "西北"
+        }
+      ],
+      "note": "方位词不同不等于严格符号冲突"
+    },
+    {
+      "pair": [
+        "HS",
+        "大月氏",
+        "罽宾"
+      ],
+      "items": [
+        {
+          "id": "HS301",
+          "bearing": "南"
+        },
+        {
+          "id": "HS228",
+          "bearing": "东南"
+        }
+      ],
+      "note": "方位词不同不等于严格符号冲突"
+    },
+    {
+      "pair": [
+        "HS",
+        "大宛",
+        "大月氏"
+      ],
+      "items": [
+        {
+          "id": "HS382",
+          "bearing": "南"
+        },
+        {
+          "id": "HS380",
+          "bearing": "西南"
+        }
+      ],
+      "note": "方位词不同不等于严格符号冲突"
+    },
+    {
+      "pair": [
+        "HS",
+        "乌弋山离",
+        "罽宾"
+      ],
+      "items": [
+        {
+          "id": "HS229",
+          "bearing": "东北"
+        },
+        {
+          "id": "HS258",
+          "bearing": "东"
+        }
+      ],
+      "note": "方位词不同不等于严格符号冲突"
+    },
+    {
+      "pair": [
+        "HS",
+        "莎车",
+        "蒲犁"
+      ],
+      "items": [
+        {
+          "id": "HS185",
+          "bearing": "西"
+        },
+        {
+          "id": "HS436",
+          "bearing": "西南"
+        }
+      ],
+      "note": "方位词不同不等于严格符号冲突"
+    },
+    {
+      "pair": [
+        "HS",
+        "无雷",
+        "蒲犁"
+      ],
+      "items": [
+        {
+          "id": "HS188",
+          "bearing": "东"
+        },
+        {
+          "id": "HS210",
+          "bearing": "南"
+        }
+      ],
+      "note": "方位词不同不等于严格符号冲突"
+    },
+    {
+      "pair": [
+        "HS",
+        "疏勒",
+        "莎车"
+      ],
+      "items": [
+        {
+          "id": "HS435",
+          "bearing": "东"
+        },
+        {
+          "id": "HS448",
+          "bearing": "南"
+        }
+      ],
+      "note": "方位词不同不等于严格符号冲突"
+    }
+  ],
+  "axisCycles": [],
+  "alternatePaths": [
+    {
+      "layer": "HS",
+      "id": "HS436",
+      "recorded": 740,
+      "alternative": 540,
+      "excess": 200,
+      "witness": [
+        "HS185"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C007.protectorate_li",
+      "recorded": 3553,
+      "alternative": 3183,
+      "excess": 370,
+      "witness": [
+        "HS125",
+        "HS-C005.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C009.protectorate_li",
+      "recorded": 3947,
+      "alternative": 2850,
+      "excess": 1097,
+      "witness": [
+        "HS143",
+        "HS162",
+        "HS567",
+        "HS-C034.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C010.chang_an_li",
+      "recorded": 10050,
+      "alternative": 9520,
+      "excess": 530,
+      "witness": [
+        "HS162",
+        "HS567",
+        "HS590",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C010.protectorate_li",
+      "recorded": 4292,
+      "alternative": 2470,
+      "excess": 1822,
+      "witness": [
+        "HS162",
+        "HS567",
+        "HS-C034.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C011.protectorate_li",
+      "recorded": 4892,
+      "alternative": 3810,
+      "excess": 1082,
+      "witness": [
+        "HS160",
+        "HS162",
+        "HS567",
+        "HS-C034.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C013.protectorate_li",
+      "recorded": 5396,
+      "alternative": 2760,
+      "excess": 2636,
+      "witness": [
+        "HS186",
+        "HS-C029.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C014.chang_an_li",
+      "recorded": 10150,
+      "alternative": 9780,
+      "excess": 370,
+      "witness": [
+        "HS-C014.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C015.chang_an_li",
+      "recorded": 9950,
+      "alternative": 9515,
+      "excess": 435,
+      "witness": [
+        "HS-C015.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C016.chang_an_li",
+      "recorded": 10150,
+      "alternative": 9855,
+      "excess": 295,
+      "witness": [
+        "HS217",
+        "HS-C015.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C016.protectorate_li",
+      "recorded": 2850,
+      "alternative": 2805,
+      "excess": 45,
+      "witness": [
+        "HS217",
+        "HS-C015.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C017.chang_an_li",
+      "recorded": 12200,
+      "alternative": 10185,
+      "excess": 2015,
+      "witness": [
+        "HS218",
+        "HS217",
+        "HS-C015.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C017.protectorate_li",
+      "recorded": 6840,
+      "alternative": 3135,
+      "excess": 3705,
+      "witness": [
+        "HS218",
+        "HS217",
+        "HS-C015.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C021.chang_an_li",
+      "recorded": 11600,
+      "alternative": 11495,
+      "excess": 105,
+      "witness": [
+        "HS380",
+        "HS426",
+        "HS456",
+        "HS-C030.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C021.protectorate_li",
+      "recorded": 4740,
+      "alternative": 4445,
+      "excess": 295,
+      "witness": [
+        "HS380",
+        "HS426",
+        "HS456",
+        "HS-C030.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C024.chang_an_li",
+      "recorded": 12550,
+      "alternative": 10805,
+      "excess": 1745,
+      "witness": [
+        "HS426",
+        "HS456",
+        "HS-C030.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C024.protectorate_li",
+      "recorded": 4031,
+      "alternative": 3755,
+      "excess": 276,
+      "witness": [
+        "HS426",
+        "HS456",
+        "HS-C030.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C026.chang_an_li",
+      "recorded": 10210,
+      "alternative": 10171,
+      "excess": 39,
+      "witness": [
+        "HS-C026.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C027.chang_an_li",
+      "recorded": 9860,
+      "alternative": 9775,
+      "excess": 85,
+      "witness": [
+        "HS456",
+        "HS-C030.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C027.protectorate_li",
+      "recorded": 2861,
+      "alternative": 2725,
+      "excess": 136,
+      "witness": [
+        "HS456",
+        "HS-C030.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C028.chang_an_li",
+      "recorded": 9950,
+      "alternative": 9820,
+      "excess": 130,
+      "witness": [
+        "HS435",
+        "HS-C029.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C028.protectorate_li",
+      "recorded": 4746,
+      "alternative": 2770,
+      "excess": 1976,
+      "witness": [
+        "HS435",
+        "HS-C029.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C029.chang_an_li",
+      "recorded": 9350,
+      "alternative": 9260,
+      "excess": 90,
+      "witness": [
+        "HS-C029.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C030.chang_an_li",
+      "recorded": 8650,
+      "alternative": 8461,
+      "excess": 189,
+      "witness": [
+        "HS-C030.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C031.chang_an_li",
+      "recorded": 8900,
+      "alternative": 8771,
+      "excess": 129,
+      "witness": [
+        "HS-C031.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C032.chang_an_li",
+      "recorded": 8150,
+      "alternative": 8070,
+      "excess": 80,
+      "witness": [
+        "HS567",
+        "HS590",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C032.protectorate_li",
+      "recorded": 2021,
+      "alternative": 1020,
+      "excess": 1001,
+      "witness": [
+        "HS567",
+        "HS-C034.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C033.chang_an_li",
+      "recorded": 8350,
+      "alternative": 8340,
+      "excess": 10,
+      "witness": [
+        "HS572",
+        "HS567",
+        "HS590",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C033.protectorate_li",
+      "recorded": 2380,
+      "alternative": 1290,
+      "excess": 1090,
+      "witness": [
+        "HS572",
+        "HS567",
+        "HS-C034.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C034.chang_an_li",
+      "recorded": 7480,
+      "alternative": 7400,
+      "excess": 80,
+      "witness": [
+        "HS590",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C036.chang_an_li",
+      "recorded": 7290,
+      "alternative": 6950,
+      "excess": 340,
+      "witness": [
+        "HS644",
+        "HS646",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C037.chang_an_li",
+      "recorded": 7300,
+      "alternative": 6850,
+      "excess": 450,
+      "witness": [
+        "HS646",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C039.chang_an_li",
+      "recorded": 8680,
+      "alternative": 8337,
+      "excess": 343,
+      "witness": [
+        "HS-C039.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C045.chang_an_li",
+      "recorded": 8670,
+      "alternative": 8537,
+      "excess": 133,
+      "witness": [
+        "HS-C045.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C047.chang_an_li",
+      "recorded": 8570,
+      "alternative": 8537,
+      "excess": 33,
+      "witness": [
+        "HS-C047.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C048.chang_an_li",
+      "recorded": 8200,
+      "alternative": 7620,
+      "excess": 580,
+      "witness": [
+        "HS708",
+        "HS646",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C049.chang_an_li",
+      "recorded": 7170,
+      "alternative": 6990,
+      "excess": 180,
+      "witness": [
+        "HS713",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C050.chang_an_li",
+      "recorded": 8150,
+      "alternative": 7685,
+      "excess": 465,
+      "witness": [
+        "HS726",
+        "HS646",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C050.protectorate_li",
+      "recorded": 1807,
+      "alternative": 1235,
+      "excess": 572,
+      "witness": [
+        "HS726",
+        "HS-C037.protectorate_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-C051.chang_an_li",
+      "recorded": 8950,
+      "alternative": 8287,
+      "excess": 663,
+      "witness": [
+        "HS-C051.protectorate_li",
+        "HS-C035.protectorate_li",
+        "HS-C035.chang_an_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-X001.yangguan_li",
+      "recorded": 7802,
+      "alternative": 6226,
+      "excess": 1576,
+      "witness": [
+        "HS-X001.protectorate_li",
+        "HS-C002.protectorate_li",
+        "HS-C002.yangguan_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HS",
+      "id": "HS-X002.yangguan_li",
+      "recorded": 7782,
+      "alternative": 7126,
+      "excess": 656,
+      "witness": [
+        "HS-X002.protectorate_li",
+        "HS-C002.protectorate_li",
+        "HS-C002.yangguan_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HHS",
+      "id": "HHS-C001.luoyang_li",
+      "recorded": 12800,
+      "alternative": 12090,
+      "excess": 710,
+      "witness": [
+        "HHS082",
+        "HHS-C002.luoyang_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HHS",
+      "id": "HHS-C002.changshi_li",
+      "recorded": 5300,
+      "alternative": 5290,
+      "excess": 10,
+      "witness": [
+        "HHS082",
+        "HHS-C001.changshi_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HHS",
+      "id": "HHS-C013.luoyang_li",
+      "recorded": 16370,
+      "alternative": 15537,
+      "excess": 833,
+      "witness": [
+        "HHS-C013.changshi_li",
+        "HHS-C026.changshi_li",
+        "HHS-C026.luoyang_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HHS",
+      "id": "HHS-C027.luoyang_li",
+      "recorded": 10490,
+      "alternative": 10290,
+      "excess": 200,
+      "witness": [
+        "HHS-C027.changshi_li",
+        "HHS-C026.changshi_li",
+        "HHS-C026.luoyang_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HHS",
+      "id": "HHS-C031.luoyang_li",
+      "recorded": 9120,
+      "alternative": 9080,
+      "excess": 40,
+      "witness": [
+        "HHS-C031.changshi_li",
+        "HHS-C026.changshi_li",
+        "HHS-C026.luoyang_li"
+      ],
+      "state": "conditional_conflict"
+    },
+    {
+      "layer": "HHS",
+      "id": "HHS-C032.luoyang_li",
+      "recorded": 9620,
+      "alternative": 9500,
+      "excess": 120,
+      "witness": [
+        "HHS-C032.changshi_li",
+        "HHS-C026.changshi_li",
+        "HHS-C026.luoyang_li"
+      ],
+      "state": "conditional_conflict"
+    }
+  ],
+  "crossEra": [
+    {
+      "candidate": [
+        "HS-C007",
+        "HHS-C001"
+      ],
+      "names": [
+        "扜弥",
+        "拘弥"
+      ],
+      "seats": [
+        "扜弥城",
+        "宁弥城"
+      ],
+      "houses": [
+        "3340",
+        "2173"
+      ],
+      "population": [
+        "20040",
+        "7251"
+      ],
+      "capitalDelta": 3520,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C009",
+        "HHS-C002"
+      ],
+      "names": [
+        "于阗",
+        "于阗"
+      ],
+      "seats": [
+        "西城",
+        "西城"
+      ],
+      "houses": [
+        "3300",
+        "32000"
+      ],
+      "population": [
+        "19300",
+        "83000"
+      ],
+      "capitalDelta": 2030,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C018",
+        "HHS-C006"
+      ],
+      "names": [
+        "乌弋山离",
+        "乌弋山离"
+      ],
+      "seats": [
+        "",
+        ""
+      ],
+      "houses": [
+        "",
+        ""
+      ],
+      "population": [
+        "",
+        ""
+      ],
+      "capitalDelta": null,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C019",
+        "HHS-C007"
+      ],
+      "names": [
+        "条支",
+        "条支"
+      ],
+      "seats": [
+        "",
+        ""
+      ],
+      "houses": [
+        "",
+        ""
+      ],
+      "population": [
+        "",
+        ""
+      ],
+      "capitalDelta": null,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C020",
+        "HHS-C008"
+      ],
+      "names": [
+        "安息",
+        "安息"
+      ],
+      "seats": [
+        "番兜城",
+        "和櫝城"
+      ],
+      "houses": [
+        "",
+        ""
+      ],
+      "population": [
+        "",
+        ""
+      ],
+      "capitalDelta": 13400,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C021",
+        "HHS-C013"
+      ],
+      "names": [
+        "大月氏",
+        "大月氏"
+      ],
+      "seats": [
+        "监氏城",
+        "蓝氏城"
+      ],
+      "houses": [
+        "100000",
+        "100000"
+      ],
+      "population": [
+        "400000",
+        "400000"
+      ],
+      "capitalDelta": 4770,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C023",
+        "HHS-C020"
+      ],
+      "names": [
+        "奄蔡",
+        "奄蔡/阿兰聊"
+      ],
+      "seats": [
+        "",
+        "地城（句读候选）"
+      ],
+      "houses": [
+        "",
+        ""
+      ],
+      "population": [
+        "",
+        ""
+      ],
+      "capitalDelta": null,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C028",
+        "HHS-C021"
+      ],
+      "names": [
+        "莎车",
+        "莎车"
+      ],
+      "seats": [
+        "莎车城",
+        ""
+      ],
+      "houses": [
+        "2339",
+        ""
+      ],
+      "population": [
+        "16373",
+        ""
+      ],
+      "capitalDelta": 1000,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C029",
+        "HHS-C025"
+      ],
+      "names": [
+        "疏勒",
+        "疏勒"
+      ],
+      "seats": [
+        "疏勒城",
+        ""
+      ],
+      "houses": [
+        "1510",
+        "21000"
+      ],
+      "population": [
+        "18647",
+        ""
+      ],
+      "capitalDelta": 950,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C037",
+        "HHS-C026"
+      ],
+      "names": [
+        "焉耆",
+        "焉耆"
+      ],
+      "seats": [
+        "员渠城",
+        "南河城"
+      ],
+      "houses": [
+        "4000",
+        "15000"
+      ],
+      "population": [
+        "32100",
+        "52000"
+      ],
+      "capitalDelta": 900,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C043",
+        "HHS-C027"
+      ],
+      "names": [
+        "蒲类",
+        "蒲类"
+      ],
+      "seats": [
+        "天山西疏榆谷",
+        "天山西疏榆谷"
+      ],
+      "houses": [
+        "325",
+        "800余"
+      ],
+      "population": [
+        "2032",
+        "2000余"
+      ],
+      "capitalDelta": 2130,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C046",
+        "HHS-C030"
+      ],
+      "names": [
+        "东且弥",
+        "东且弥"
+      ],
+      "seats": [
+        "天山东兑虚谷",
+        "所居无常"
+      ],
+      "houses": [
+        "191",
+        "3000余"
+      ],
+      "population": [
+        "1948",
+        "5000余"
+      ],
+      "capitalDelta": 1000,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C050",
+        "HHS-C031"
+      ],
+      "names": [
+        "车师前国",
+        "车师前部"
+      ],
+      "seats": [
+        "交河城",
+        "交河城"
+      ],
+      "houses": [
+        "700",
+        "1500余"
+      ],
+      "population": [
+        "6050",
+        "4000余"
+      ],
+      "capitalDelta": 970,
+      "state": "continuity_candidate_not_identity"
+    },
+    {
+      "candidate": [
+        "HS-C051",
+        "HHS-C032"
+      ],
+      "names": [
+        "车师后国",
+        "车师后部"
+      ],
+      "seats": [
+        "务涂谷",
+        "务涂谷"
+      ],
+      "houses": [
+        "595",
+        "4000余"
+      ],
+      "population": [
+        "4774",
+        "15000余"
+      ],
+      "capitalDelta": 670,
+      "state": "continuity_candidate_not_identity"
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "奄蔡：中亚—里海/东欧—波罗的海/其他",
+      "ids": [
+        "R034",
+        "R036",
+        "R037",
+        "R053",
+        "HS352",
+        "HHS300",
+        "HHS302",
+        "HHS304"
+      ],
+      "state": "unknown: no candidate localization supplied"
+    },
+    {
+      "name": "妫水：阿姆河/多瑙河/其他",
+      "ids": [
+        "R047",
+        "R065",
+        "R050",
+        "HS288",
+        "HS309"
+      ],
+      "state": "unknown: no candidate localization supplied"
+    },
+    {
+      "name": "黎轩—犂靬—大秦的连续性",
+      "ids": [
+        "R054",
+        "HS260",
+        "HHS165",
+        "HHS166",
+        "HHS207"
+      ],
+      "state": "unknown: no candidate localization supplied"
+    },
+    {
+      "name": "身毒、天竺、天笃、捐毒",
+      "ids": [
+        "R068",
+        "R069",
+        "HS161",
+        "HHS254",
+        "HHS255",
+        "HHS262",
+        "HHS267"
+      ],
+      "state": "unknown: no candidate localization supplied"
+    },
+    {
+      "name": "北海、西海、秦海及未名水域",
+      "ids": [
+        "R017",
+        "R037",
+        "R056",
+        "HHS055",
+        "HHS067",
+        "HHS128",
+        "HHS151",
+        "HHS166",
+        "HHS263",
+        "HHS462",
+        "HHS562"
+      ],
+      "state": "unknown: no candidate localization supplied"
+    }
+  ]
+}
