@@ -1,1 +1,7 @@
-# western-regions-atlas
+# 西域图志 · Atlas of the Western Regions
+
+研究目标：按历代史料独立重建古代西域的历史地理与认知地理，建立可追溯、可计算、可比较的地理约束模型。不预设现代古国定位，不把游牧国家简化为固定疆界。
+
+阅读入口：[研究状态](RESEARCH_STATE.md) · [研究规范](AGENTS.md) · [史记九轮阅读记录](readings/SHIJI_123_v0.09.md) · [竞争性假说](hypotheses/README.md) · [资料清单](sources/MANIFEST.md) · [关系数据](constraints/SHIJI_123.tsv)
+
+本包为 2026-12-08 的初始归档（研究进度 v0.09），不是已经完成的考据结论或正式发布版。原始上传文件按字节复制，结构化记录由目前可见对话重建；早期 R001—R008 的原始编号配对尚未恢复，待校核。原始资料保留完整，研究笔记为归纳而非完整聊天逐字备份。
