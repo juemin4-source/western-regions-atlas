@@ -1,0 +1,1 @@
+2026-12-08 实际核读 https://ancient-china-books.github.io/hanshu/OEBPS/Text/096b.htm 72、74、75、77、86行；https://zh.wikisource.org/wiki/漢書/卷096下 318、320、322、324、337行。两份本地1—4各四国完整逻辑段，5—6为86/337行非连续摘句。略空行，未校古本。非全卷原字节备份。

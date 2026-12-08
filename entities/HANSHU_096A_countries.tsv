@@ -48,3 +48,7 @@ HS-C046	东且弥			天山东兑虚谷	191	1948	572	8250		1587	西南	HANSHU_096
 HS-C047	劫国			天山东丹渠谷	99	500	115	8570		1487	西南	HANSHU_096B_countries_excerpt_07	5	正文；现代坐标未定
 HS-C048	狐胡			车师柳谷	55	264	45	8200		1147	西	HANSHU_096B_countries_excerpt_08	1	正文；地名车师不证明隶属
 HS-C049	山国				450	5000	1000	7170				HANSHU_096B_countries_excerpt_08	2	正文；王治专名及都护里程未载；颜注无城治；推导里程不得填入
+HS-C050	车师前国			交河城	700	6050	1865	8150		1807	西南	HANSHU_096B_countries_excerpt_09	1	正文；不从国名推断政治隶属；缺值保持空白
+HS-C051	车师后国			务涂谷	595	4774	1890	8950		1237	西南	HANSHU_096B_countries_excerpt_09	2	正文；不从国名推断政治隶属；缺值保持空白
+HS-C052	车师都尉国				40	333	84					HANSHU_096B_countries_excerpt_09	3	正文；不从国名推断政治隶属；缺值保持空白
+HS-C053	车师后城长国				154	960	260					HANSHU_096B_countries_excerpt_09	4	正文；不从国名推断政治隶属；缺值保持空白
