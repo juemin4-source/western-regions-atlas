@@ -1,0 +1,1 @@
+实际读取 https://zh.wikisource.org/wiki/後漢書/卷88 第234、236、242行（本地1—3），省网页段间空行，末尾加换行。网络可见正文摘录而非原网页字节；主本此处未显示李贤注，独立摘录另见 HOUHANSHU_088_Lixian_countries_excerpt_07.txt。四库本网络转录及其他李贤注本对照，不覆盖主本。Git blob SHA 校验内容；未校古刻本。

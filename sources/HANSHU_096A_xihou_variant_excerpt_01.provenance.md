@@ -1,0 +1,1 @@
+实际读取 https://zh.wikisource.org/wiki/漢書/卷096上 第298行，保留完整该段。与 https://ancient-china-books.github.io/hanshu/OEBPS/Text/096a.htm 第69行（旧档 HANSHU_096A_countries_excerpt_08.txt 第3行）相比第五翕侯離附/高附不同；治高附城及距离相同。非古本校勘结果。末尾加换行，Git blob SHA 校验；旧档不改。
