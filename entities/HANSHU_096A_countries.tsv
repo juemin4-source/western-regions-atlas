@@ -2,3 +2,9 @@ entity_id	name	former_name	royal_title	seat	houses	population	eligible_soldiers	
 HS-C001	婼羌		去胡来王		450	1750	500	6300	1800			HANSHU_096A_countries_excerpt_03	1	正文；缺失字段保持空白
 HS-C002	鄯善	楼兰		扜泥城	1570	14100	2912	6100	1600	1785	西北	HANSHU_096A_countries_excerpt_03	2	正文；国名承继明确，迁都未载
 HS-C003	且末			且末城	230	1610	320	6820		2258	西北	HANSHU_096A_countries_excerpt_03	8	正文；缺失字段保持空白
+HS-C004	小宛			扜零城	150	1050	200	7210		2558	西北	HANSHU_096A_countries_excerpt_04	1	正文；未载字段空白
+HS-C005	精绝			精绝城	480	3360	500	8820		2723	北	HANSHU_096A_countries_excerpt_04	2	正文；未载字段空白
+HS-C006	戎卢			卑品城	240	1610	300	8300		2858	东北	HANSHU_096A_countries_excerpt_04	3	正文；未载字段空白
+HS-C007	扜弥			扜弥城	3340	20040	3540	9280		3553	东北	HANSHU_096A_countries_excerpt_04	4	正文；今名宁弥，另一转录作抒弥，另见笔记
+HS-C008	渠勒			鞬都城	310	2170	300	9950		3852	东北	HANSHU_096A_countries_excerpt_04	5	正文；未载字段空白
+HS-C009	于阗			西城	3300	19300	2400	9670		3947	东北	HANSHU_096A_countries_excerpt_04	6	正文；未载字段空白
