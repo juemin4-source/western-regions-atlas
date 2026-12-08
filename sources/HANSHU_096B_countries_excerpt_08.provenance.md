@@ -1,0 +1,1 @@
+实际核读：https://ancient-china-books.github.io/hanshu/OEBPS/Text/096b.htm 第68、70行；https://zh.wikisource.org/wiki/漢書/卷096下 第306、312行。两文件各本地1—2对应两国完整逻辑段，略去段间空行。维基作民出居，主本作民山居。上卷第20行另复核 https://ancient-china-books.github.io/hanshu/OEBPS/Text/096a.htm 。2026-12-08。本轮非整卷原始字节备份；未校古本。
