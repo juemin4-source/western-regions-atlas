@@ -1,0 +1,1604 @@
+{
+  "version": "0.2",
+  "base": "9792b826dc72d44f7e793f77afa0fab8749f2ae1",
+  "assumptions": "所有区间和路段不等式仅检验同端点、同期、同单位、对称最短路假设；组标签按原档顺序、南道末端归组，非独立历史分期；调整数值仅实验，不改原文。",
+  "anchor": {
+    "candidate": 7238,
+    "n": 39,
+    "pass": 31,
+    "maxLower": 8519,
+    "minUpper": 7050,
+    "maximum": 36,
+    "ranges": [
+      [
+        7485,
+        7700
+      ],
+      [
+        7713,
+        7790
+      ]
+    ],
+    "toleranceSensitivity": [
+      {
+        "t": 0,
+        "pass": 31
+      },
+      {
+        "t": 1,
+        "pass": 32
+      },
+      {
+        "t": 50,
+        "pass": 32
+      },
+      {
+        "t": 100,
+        "pass": 33
+      },
+      {
+        "t": 250,
+        "pass": 37
+      },
+      {
+        "t": 500,
+        "pass": 38
+      },
+      {
+        "t": 1000,
+        "pass": 38
+      },
+      {
+        "t": 1500,
+        "pass": 39
+      }
+    ],
+    "rows": [
+      {
+        "id": "HS-C002",
+        "name": "鄯善",
+        "c": 6100,
+        "p": 1785,
+        "direction": "西北",
+        "delta": 4315,
+        "lo": 4315,
+        "hi": 7885,
+        "group": null,
+        "source": "HANSHU_096A_countries_excerpt_03",
+        "line": "2",
+        "excess": 0
+      },
+      {
+        "id": "HS-C003",
+        "name": "且末",
+        "c": 6820,
+        "p": 2258,
+        "direction": "西北",
+        "delta": 4562,
+        "lo": 4562,
+        "hi": 9078,
+        "group": null,
+        "source": "HANSHU_096A_countries_excerpt_03",
+        "line": "8",
+        "excess": 0
+      },
+      {
+        "id": "HS-C004",
+        "name": "小宛",
+        "c": 7210,
+        "p": 2558,
+        "direction": "西北",
+        "delta": 4652,
+        "lo": 4652,
+        "hi": 9768,
+        "group": null,
+        "source": "HANSHU_096A_countries_excerpt_04",
+        "line": "1",
+        "excess": 0
+      },
+      {
+        "id": "HS-C005",
+        "name": "精绝",
+        "c": 8820,
+        "p": 2723,
+        "direction": "北",
+        "delta": 6097,
+        "lo": 6097,
+        "hi": 11543,
+        "group": null,
+        "source": "HANSHU_096A_countries_excerpt_04",
+        "line": "2",
+        "excess": 0
+      },
+      {
+        "id": "HS-C006",
+        "name": "戎卢",
+        "c": 8300,
+        "p": 2858,
+        "direction": "东北",
+        "delta": 5442,
+        "lo": 5442,
+        "hi": 11158,
+        "group": "南道及其南支",
+        "source": "HANSHU_096A_countries_excerpt_04",
+        "line": "3",
+        "excess": 0
+      },
+      {
+        "id": "HS-C007",
+        "name": "扜弥",
+        "c": 9280,
+        "p": 3553,
+        "direction": "东北",
+        "delta": 5727,
+        "lo": 5727,
+        "hi": 12833,
+        "group": "南道及其南支",
+        "source": "HANSHU_096A_countries_excerpt_04",
+        "line": "4",
+        "excess": 0
+      },
+      {
+        "id": "HS-C008",
+        "name": "渠勒",
+        "c": 9950,
+        "p": 3852,
+        "direction": "东北",
+        "delta": 6098,
+        "lo": 6098,
+        "hi": 13802,
+        "group": "南道及其南支",
+        "source": "HANSHU_096A_countries_excerpt_04",
+        "line": "5",
+        "excess": 0
+      },
+      {
+        "id": "HS-C009",
+        "name": "于阗",
+        "c": 9670,
+        "p": 3947,
+        "direction": "东北",
+        "delta": 5723,
+        "lo": 5723,
+        "hi": 13617,
+        "group": "南道及其南支",
+        "source": "HANSHU_096A_countries_excerpt_04",
+        "line": "6",
+        "excess": 0
+      },
+      {
+        "id": "HS-C010",
+        "name": "皮山",
+        "c": 10050,
+        "p": 4292,
+        "direction": "东北",
+        "delta": 5758,
+        "lo": 5758,
+        "hi": 14342,
+        "group": "南道及其南支",
+        "source": "HANSHU_096A_countries_excerpt_05",
+        "line": "1",
+        "excess": 0
+      },
+      {
+        "id": "HS-C011",
+        "name": "乌秅",
+        "c": 9950,
+        "p": 4892,
+        "direction": "东北",
+        "delta": 5058,
+        "lo": 5058,
+        "hi": 14842,
+        "group": "南道及其南支",
+        "source": "HANSHU_096A_countries_excerpt_05",
+        "line": "2",
+        "excess": 0
+      },
+      {
+        "id": "HS-C012",
+        "name": "西夜",
+        "c": 10250,
+        "p": 5046,
+        "direction": "东北",
+        "delta": 5204,
+        "lo": 5204,
+        "hi": 15296,
+        "group": "南道及其南支",
+        "source": "HANSHU_096A_countries_excerpt_05",
+        "line": "3",
+        "excess": 0
+      },
+      {
+        "id": "HS-C013",
+        "name": "蒲犁",
+        "c": 9550,
+        "p": 5396,
+        "direction": "东北",
+        "delta": 4154,
+        "lo": 4154,
+        "hi": 14946,
+        "group": "南道及其南支",
+        "source": "HANSHU_096A_countries_excerpt_05",
+        "line": "4",
+        "excess": 0
+      },
+      {
+        "id": "HS-C014",
+        "name": "依耐",
+        "c": 10150,
+        "p": 2730,
+        "direction": "东北",
+        "delta": 7420,
+        "lo": 7420,
+        "hi": 12880,
+        "group": "依耐至罽宾连续条目",
+        "source": "HANSHU_096A_countries_excerpt_06",
+        "line": "1",
+        "excess": 182
+      },
+      {
+        "id": "HS-C015",
+        "name": "无雷",
+        "c": 9950,
+        "p": 2465,
+        "direction": "东北",
+        "delta": 7485,
+        "lo": 7485,
+        "hi": 12415,
+        "group": "依耐至罽宾连续条目",
+        "source": "HANSHU_096A_countries_excerpt_06",
+        "line": "2",
+        "excess": 247
+      },
+      {
+        "id": "HS-C016",
+        "name": "难兜",
+        "c": 10150,
+        "p": 2850,
+        "direction": "东北",
+        "delta": 7300,
+        "lo": 7300,
+        "hi": 13000,
+        "group": "依耐至罽宾连续条目",
+        "source": "HANSHU_096A_countries_excerpt_06",
+        "line": "3",
+        "excess": 62
+      },
+      {
+        "id": "HS-C017",
+        "name": "罽宾",
+        "c": 12200,
+        "p": 6840,
+        "direction": "东北",
+        "delta": 5360,
+        "lo": 5360,
+        "hi": 19040,
+        "group": "依耐至罽宾连续条目",
+        "source": "HANSHU_096A_countries_excerpt_06",
+        "line": "4",
+        "excess": 0
+      },
+      {
+        "id": "HS-C021",
+        "name": "大月氏",
+        "c": 11600,
+        "p": 4740,
+        "direction": "东",
+        "delta": 6860,
+        "lo": 6860,
+        "hi": 16340,
+        "group": "葱岭西诸国",
+        "source": "HANSHU_096A_countries_excerpt_08",
+        "line": "1",
+        "excess": 0
+      },
+      {
+        "id": "HS-C022",
+        "name": "康居",
+        "c": 12300,
+        "p": 5550,
+        "direction": "东",
+        "delta": 6750,
+        "lo": 6750,
+        "hi": 17850,
+        "group": "葱岭西诸国",
+        "source": "HANSHU_096A_countries_excerpt_09",
+        "line": "1",
+        "excess": 0
+      },
+      {
+        "id": "HS-C024",
+        "name": "大宛",
+        "c": 12550,
+        "p": 4031,
+        "direction": "东",
+        "delta": 8519,
+        "lo": 8519,
+        "hi": 16581,
+        "group": "葱岭西诸国",
+        "source": "HANSHU_096A_countries_excerpt_10",
+        "line": "1",
+        "excess": 1281
+      },
+      {
+        "id": "HS-C026",
+        "name": "休循",
+        "c": 10210,
+        "p": 3121,
+        "direction": "东",
+        "delta": 7089,
+        "lo": 7089,
+        "hi": 13331,
+        "group": "葱岭西诸国",
+        "source": "HANSHU_096A_countries_excerpt_11",
+        "line": "2",
+        "excess": 0
+      },
+      {
+        "id": "HS-C027",
+        "name": "捐毒",
+        "c": 9860,
+        "p": 2861,
+        "direction": "东",
+        "delta": 6999,
+        "lo": 6999,
+        "hi": 12721,
+        "group": "葱岭西诸国",
+        "source": "HANSHU_096A_countries_excerpt_11",
+        "line": "3",
+        "excess": 0
+      },
+      {
+        "id": "HS-C028",
+        "name": "莎车",
+        "c": 9950,
+        "p": 4746,
+        "direction": "东北",
+        "delta": 5204,
+        "lo": 5204,
+        "hi": 14696,
+        "group": "南道及其南支",
+        "source": "HANSHU_096A_countries_excerpt_12",
+        "line": "1",
+        "excess": 0
+      },
+      {
+        "id": "HS-C029",
+        "name": "疏勒",
+        "c": 9350,
+        "p": 2210,
+        "direction": "东",
+        "delta": 7140,
+        "lo": 7140,
+        "hi": 11560,
+        "group": "疏勒至龟兹连续条目",
+        "source": "HANSHU_096A_countries_excerpt_12",
+        "line": "3",
+        "excess": 0
+      },
+      {
+        "id": "HS-C030",
+        "name": "尉头",
+        "c": 8650,
+        "p": 1411,
+        "direction": "东",
+        "delta": 7239,
+        "lo": 7239,
+        "hi": 10061,
+        "group": "疏勒至龟兹连续条目",
+        "source": "HANSHU_096A_countries_excerpt_12",
+        "line": "4",
+        "excess": 1
+      },
+      {
+        "id": "HS-C031",
+        "name": "乌孙",
+        "c": 8900,
+        "p": 1721,
+        "direction": "东",
+        "delta": 7179,
+        "lo": 7179,
+        "hi": 10621,
+        "group": "疏勒至龟兹连续条目",
+        "source": "HANSHU_096B_wusun_excerpt_01",
+        "line": "1",
+        "excess": 0
+      },
+      {
+        "id": "HS-C032",
+        "name": "姑墨",
+        "c": 8150,
+        "p": 2021,
+        "direction": "东",
+        "delta": 6129,
+        "lo": 6129,
+        "hi": 10171,
+        "group": "疏勒至龟兹连续条目",
+        "source": "HANSHU_096B_countries_excerpt_03",
+        "line": "1",
+        "excess": 0
+      },
+      {
+        "id": "HS-C033",
+        "name": "温宿",
+        "c": 8350,
+        "p": 2380,
+        "direction": "东",
+        "delta": 5970,
+        "lo": 5970,
+        "hi": 10730,
+        "group": "疏勒至龟兹连续条目",
+        "source": "HANSHU_096B_countries_excerpt_03",
+        "line": "2",
+        "excess": 0
+      },
+      {
+        "id": "HS-C034",
+        "name": "龟兹",
+        "c": 7480,
+        "p": 350,
+        "direction": "东",
+        "delta": 7130,
+        "lo": 7130,
+        "hi": 7830,
+        "group": "疏勒至龟兹连续条目",
+        "source": "HANSHU_096B_countries_excerpt_03",
+        "line": "3",
+        "excess": 0
+      },
+      {
+        "id": "HS-C035",
+        "name": "尉犁",
+        "c": 6750,
+        "p": 300,
+        "direction": "西",
+        "delta": 6450,
+        "lo": 6450,
+        "hi": 7050,
+        "group": null,
+        "source": "HANSHU_096B_countries_excerpt_05",
+        "line": "1",
+        "excess": 188
+      },
+      {
+        "id": "HS-C036",
+        "name": "危须",
+        "c": 7290,
+        "p": 500,
+        "direction": "西",
+        "delta": 6790,
+        "lo": 6790,
+        "hi": 7790,
+        "group": null,
+        "source": "HANSHU_096B_countries_excerpt_05",
+        "line": "2",
+        "excess": 0
+      },
+      {
+        "id": "HS-C037",
+        "name": "焉耆",
+        "c": 7300,
+        "p": 400,
+        "direction": "西南",
+        "delta": 6900,
+        "lo": 6900,
+        "hi": 7700,
+        "group": null,
+        "source": "HANSHU_096B_countries_excerpt_05",
+        "line": "3",
+        "excess": 0
+      },
+      {
+        "id": "HS-C039",
+        "name": "卑陆",
+        "c": 8680,
+        "p": 1287,
+        "direction": "西南",
+        "delta": 7393,
+        "lo": 7393,
+        "hi": 9967,
+        "group": null,
+        "source": "HANSHU_096B_countries_excerpt_06",
+        "line": "2",
+        "excess": 155
+      },
+      {
+        "id": "HS-C043",
+        "name": "蒲类",
+        "c": 8360,
+        "p": 1387,
+        "direction": "西南",
+        "delta": 6973,
+        "lo": 6973,
+        "hi": 9747,
+        "group": null,
+        "source": "HANSHU_096B_countries_excerpt_07",
+        "line": "1",
+        "excess": 0
+      },
+      {
+        "id": "HS-C045",
+        "name": "西且弥",
+        "c": 8670,
+        "p": 1487,
+        "direction": "西南",
+        "delta": 7183,
+        "lo": 7183,
+        "hi": 10157,
+        "group": null,
+        "source": "HANSHU_096B_countries_excerpt_07",
+        "line": "3",
+        "excess": 0
+      },
+      {
+        "id": "HS-C046",
+        "name": "东且弥",
+        "c": 8250,
+        "p": 1587,
+        "direction": "西南",
+        "delta": 6663,
+        "lo": 6663,
+        "hi": 9837,
+        "group": null,
+        "source": "HANSHU_096B_countries_excerpt_07",
+        "line": "4",
+        "excess": 0
+      },
+      {
+        "id": "HS-C047",
+        "name": "劫国",
+        "c": 8570,
+        "p": 1487,
+        "direction": "西南",
+        "delta": 7083,
+        "lo": 7083,
+        "hi": 10057,
+        "group": null,
+        "source": "HANSHU_096B_countries_excerpt_07",
+        "line": "5",
+        "excess": 0
+      },
+      {
+        "id": "HS-C048",
+        "name": "狐胡",
+        "c": 8200,
+        "p": 1147,
+        "direction": "西",
+        "delta": 7053,
+        "lo": 7053,
+        "hi": 9347,
+        "group": null,
+        "source": "HANSHU_096B_countries_excerpt_08",
+        "line": "1",
+        "excess": 0
+      },
+      {
+        "id": "HS-C050",
+        "name": "车师前国",
+        "c": 8150,
+        "p": 1807,
+        "direction": "西南",
+        "delta": 6343,
+        "lo": 6343,
+        "hi": 9957,
+        "group": null,
+        "source": "HANSHU_096B_countries_excerpt_09",
+        "line": "1",
+        "excess": 0
+      },
+      {
+        "id": "HS-C051",
+        "name": "车师后国",
+        "c": 8950,
+        "p": 1237,
+        "direction": "西南",
+        "delta": 7713,
+        "lo": 7713,
+        "hi": 10187,
+        "group": null,
+        "source": "HANSHU_096B_countries_excerpt_09",
+        "line": "2",
+        "excess": 475
+      }
+    ]
+  },
+  "subordinate": {
+    "anchor": 2738,
+    "rows": [
+      {
+        "id": "HS-X001",
+        "name": "休密翕侯",
+        "group": "大月氏",
+        "p": 2841,
+        "y": 7802,
+        "delta": 4961,
+        "lo": 4961,
+        "hi": 10643,
+        "source": "HANSHU_096A_countries_excerpt_08",
+        "line": "3",
+        "excess": 2223
+      },
+      {
+        "id": "HS-X002",
+        "name": "双靡翕侯",
+        "group": "大月氏",
+        "p": 3741,
+        "y": 7782,
+        "delta": 4041,
+        "lo": 4041,
+        "hi": 11523,
+        "source": "HANSHU_096A_countries_excerpt_08",
+        "line": "3",
+        "excess": 1303
+      },
+      {
+        "id": "HS-X003",
+        "name": "贵霜翕侯",
+        "group": "大月氏",
+        "p": 5940,
+        "y": 7982,
+        "delta": 2042,
+        "lo": 2042,
+        "hi": 13922,
+        "source": "HANSHU_096A_countries_excerpt_08",
+        "line": "3",
+        "excess": 0
+      },
+      {
+        "id": "HS-X004",
+        "name": "肸顿翕侯",
+        "group": "大月氏",
+        "p": 5962,
+        "y": 8202,
+        "delta": 2240,
+        "lo": 2240,
+        "hi": 14164,
+        "source": "HANSHU_096A_countries_excerpt_08",
+        "line": "3",
+        "excess": 0
+      },
+      {
+        "id": "HS-X005",
+        "name": "高附翕侯",
+        "group": "大月氏",
+        "p": 6041,
+        "y": 9283,
+        "delta": 3242,
+        "lo": 3242,
+        "hi": 15324,
+        "source": "HANSHU_096A_countries_excerpt_08",
+        "line": "3",
+        "excess": 504
+      },
+      {
+        "id": "HS-K001",
+        "name": "苏䪥王",
+        "group": "康居",
+        "p": 5776,
+        "y": 8025,
+        "delta": 2249,
+        "lo": 2249,
+        "hi": 13801,
+        "source": "HANSHU_096A_countries_excerpt_09",
+        "line": "5",
+        "excess": 0
+      },
+      {
+        "id": "HS-K002",
+        "name": "附墨王",
+        "group": "康居",
+        "p": 5767,
+        "y": 8025,
+        "delta": 2258,
+        "lo": 2258,
+        "hi": 13792,
+        "source": "HANSHU_096A_countries_excerpt_09",
+        "line": "5",
+        "excess": 0
+      },
+      {
+        "id": "HS-K003",
+        "name": "窳匿王",
+        "group": "康居",
+        "p": 5266,
+        "y": 7525,
+        "delta": 2259,
+        "lo": 2259,
+        "hi": 12791,
+        "source": "HANSHU_096A_countries_excerpt_09",
+        "line": "5",
+        "excess": 0
+      },
+      {
+        "id": "HS-K004",
+        "name": "罽王",
+        "group": "康居",
+        "p": 6296,
+        "y": 8555,
+        "delta": 2259,
+        "lo": 2259,
+        "hi": 14851,
+        "source": "HANSHU_096A_countries_excerpt_09",
+        "line": "5",
+        "excess": 0
+      },
+      {
+        "id": "HS-K005",
+        "name": "奥鞬王",
+        "group": "康居",
+        "p": 6906,
+        "y": 8355,
+        "delta": 1449,
+        "lo": 1449,
+        "hi": 15261,
+        "source": "HANSHU_096A_countries_excerpt_09",
+        "line": "5",
+        "excess": 0
+      },
+      {
+        "id": "HS172/173",
+        "name": "县度",
+        "group": "非国家地理节点",
+        "p": 5020,
+        "y": 5888,
+        "delta": 868,
+        "lo": 868,
+        "hi": 10908,
+        "source": "HANSHU_096A_countries_excerpt_05",
+        "line": "2",
+        "excess": 0
+      }
+    ]
+  },
+  "southChain": [
+    {
+      "id": "HS087",
+      "a": "鄯善",
+      "b": "且末",
+      "route": 720,
+      "capitalDifference": 720,
+      "capitalResidual": 0,
+      "protectorateDifference": 473,
+      "original": "鄯善當漢道衝，西通且末七百二十里"
+    },
+    {
+      "id": "HS096",
+      "a": "且末",
+      "b": "精绝",
+      "route": 2000,
+      "capitalDifference": 2000,
+      "capitalResidual": 0,
+      "protectorateDifference": 465,
+      "original": "西通精絕二千里"
+    },
+    {
+      "id": "HS125",
+      "a": "精绝",
+      "b": "扜弥",
+      "route": 460,
+      "capitalDifference": 460,
+      "capitalResidual": 0,
+      "protectorateDifference": 830,
+      "original": "西通扜彌四百六十里"
+    },
+    {
+      "id": "HS133",
+      "a": "扜弥",
+      "b": "于阗",
+      "route": 390,
+      "capitalDifference": 390,
+      "capitalResidual": 0,
+      "protectorateDifference": 394,
+      "original": "西通于闐三百九十里"
+    },
+    {
+      "id": "HS143",
+      "a": "于阗",
+      "b": "皮山",
+      "route": 380,
+      "capitalDifference": 380,
+      "capitalResidual": 0,
+      "protectorateDifference": 345,
+      "original": "西通皮山三百八十里"
+    },
+    {
+      "id": "HS164",
+      "a": "皮山",
+      "b": "莎车",
+      "route": 380,
+      "capitalDifference": -100,
+      "capitalResidual": -480,
+      "protectorateDifference": 454,
+      "original": "西北通莎車三百八十里"
+    }
+  ],
+  "groupExperiment": {
+    "groups": [
+      {
+        "name": "南道及其南支",
+        "n": 9,
+        "median": 5442,
+        "min": 4154,
+        "max": 6098,
+        "members": [
+          [
+            "戎卢",
+            5442
+          ],
+          [
+            "扜弥",
+            5727
+          ],
+          [
+            "渠勒",
+            6098
+          ],
+          [
+            "于阗",
+            5723
+          ],
+          [
+            "皮山",
+            5758
+          ],
+          [
+            "乌秅",
+            5058
+          ],
+          [
+            "西夜",
+            5204
+          ],
+          [
+            "蒲犁",
+            4154
+          ],
+          [
+            "莎车",
+            5204
+          ]
+        ],
+        "mae": 409.55555555555554
+      },
+      {
+        "name": "依耐至罽宾连续条目",
+        "n": 4,
+        "median": 7360,
+        "min": 5360,
+        "max": 7485,
+        "members": [
+          [
+            "依耐",
+            7420
+          ],
+          [
+            "无雷",
+            7485
+          ],
+          [
+            "难兜",
+            7300
+          ],
+          [
+            "罽宾",
+            5360
+          ]
+        ],
+        "mae": 561.25
+      },
+      {
+        "name": "葱岭西诸国",
+        "n": 5,
+        "median": 6999,
+        "min": 6750,
+        "max": 8519,
+        "members": [
+          [
+            "大月氏",
+            6860
+          ],
+          [
+            "康居",
+            6750
+          ],
+          [
+            "大宛",
+            8519
+          ],
+          [
+            "休循",
+            7089
+          ],
+          [
+            "捐毒",
+            6999
+          ]
+        ],
+        "mae": 399.6
+      },
+      {
+        "name": "疏勒至龟兹连续条目",
+        "n": 6,
+        "median": 7135,
+        "min": 5970,
+        "max": 7239,
+        "members": [
+          [
+            "疏勒",
+            7140
+          ],
+          [
+            "尉头",
+            7239
+          ],
+          [
+            "乌孙",
+            7179
+          ],
+          [
+            "姑墨",
+            6129
+          ],
+          [
+            "温宿",
+            5970
+          ],
+          [
+            "龟兹",
+            7130
+          ]
+        ],
+        "mae": 388.1666666666667
+      }
+    ],
+    "stats": {
+      "n": 24,
+      "globalMedian": 6439.5,
+      "globalLOOMAE": 1197.2916666666667,
+      "groupLOOMAE": 493.375,
+      "holdoutN": 24,
+      "rawConflicts": 17,
+      "adjustedConflicts": 16,
+      "rawExcessSum": 15256,
+      "adjustedExcessSum": 9586,
+      "improved": 6,
+      "worsened": 2
+    },
+    "routeHoldout": [
+      {
+        "id": "HS133",
+        "a": "扜弥",
+        "b": "于阗",
+        "route": 390,
+        "rawDifference": 394,
+        "adjustedDifference": 394,
+        "rawExcess": 4,
+        "adjustedExcess": 4,
+        "groups": [
+          "南道及其南支",
+          "南道及其南支"
+        ],
+        "offsets": [
+          5204,
+          5204
+        ],
+        "trainingCounts": [
+          7,
+          7
+        ]
+      },
+      {
+        "id": "HS143",
+        "a": "于阗",
+        "b": "皮山",
+        "route": 380,
+        "rawDifference": 345,
+        "adjustedDifference": 345,
+        "rawExcess": 0,
+        "adjustedExcess": 0,
+        "groups": [
+          "南道及其南支",
+          "南道及其南支"
+        ],
+        "offsets": [
+          5204,
+          5204
+        ],
+        "trainingCounts": [
+          7,
+          7
+        ]
+      },
+      {
+        "id": "HS160",
+        "a": "皮山",
+        "b": "乌秅",
+        "route": 1340,
+        "rawDifference": 600,
+        "adjustedDifference": 600,
+        "rawExcess": 0,
+        "adjustedExcess": 0,
+        "groups": [
+          "南道及其南支",
+          "南道及其南支"
+        ],
+        "offsets": [
+          5442,
+          5442
+        ],
+        "trainingCounts": [
+          7,
+          7
+        ]
+      },
+      {
+        "id": "HS162",
+        "a": "皮山",
+        "b": "姑墨",
+        "route": 1450,
+        "rawDifference": 2271,
+        "adjustedDifference": 454,
+        "rawExcess": 821,
+        "adjustedExcess": 0,
+        "groups": [
+          "南道及其南支",
+          "疏勒至龟兹连续条目"
+        ],
+        "offsets": [
+          5323,
+          7140
+        ],
+        "trainingCounts": [
+          8,
+          5
+        ]
+      },
+      {
+        "id": "HS164",
+        "a": "皮山",
+        "b": "莎车",
+        "route": 380,
+        "rawDifference": 454,
+        "adjustedDifference": 454,
+        "rawExcess": 74,
+        "adjustedExcess": 74,
+        "groups": [
+          "南道及其南支",
+          "南道及其南支"
+        ],
+        "offsets": [
+          5442,
+          5442
+        ],
+        "trainingCounts": [
+          7,
+          7
+        ]
+      },
+      {
+        "id": "HS185",
+        "a": "蒲犁",
+        "b": "莎车",
+        "route": 540,
+        "rawDifference": 650,
+        "adjustedDifference": 650,
+        "rawExcess": 110,
+        "adjustedExcess": 110,
+        "groups": [
+          "南道及其南支",
+          "南道及其南支"
+        ],
+        "offsets": [
+          5723,
+          5723
+        ],
+        "trainingCounts": [
+          7,
+          7
+        ]
+      },
+      {
+        "id": "HS186",
+        "a": "蒲犁",
+        "b": "疏勒",
+        "route": 550,
+        "rawDifference": 3186,
+        "adjustedDifference": 1638.5,
+        "rawExcess": 2636,
+        "adjustedExcess": 1088.5,
+        "groups": [
+          "南道及其南支",
+          "疏勒至龟兹连续条目"
+        ],
+        "offsets": [
+          5582.5,
+          7130
+        ],
+        "trainingCounts": [
+          8,
+          5
+        ]
+      },
+      {
+        "id": "HS188",
+        "a": "蒲犁",
+        "b": "无雷",
+        "route": 540,
+        "rawDifference": 2931,
+        "adjustedDifference": 1213.5,
+        "rawExcess": 2391,
+        "adjustedExcess": 673.5,
+        "groups": [
+          "南道及其南支",
+          "依耐至罽宾连续条目"
+        ],
+        "offsets": [
+          5582.5,
+          7300
+        ],
+        "trainingCounts": [
+          8,
+          3
+        ]
+      },
+      {
+        "id": "HS205",
+        "a": "依耐",
+        "b": "莎车",
+        "route": 540,
+        "rawDifference": 2016,
+        "adjustedDifference": 298.5,
+        "rawExcess": 1476,
+        "adjustedExcess": 0,
+        "groups": [
+          "依耐至罽宾连续条目",
+          "南道及其南支"
+        ],
+        "offsets": [
+          7300,
+          5582.5
+        ],
+        "trainingCounts": [
+          3,
+          8
+        ]
+      },
+      {
+        "id": "HS206",
+        "a": "依耐",
+        "b": "无雷",
+        "route": 540,
+        "rawDifference": 265,
+        "adjustedDifference": 265,
+        "rawExcess": 0,
+        "adjustedExcess": 0,
+        "groups": [
+          "依耐至罽宾连续条目",
+          "依耐至罽宾连续条目"
+        ],
+        "offsets": [
+          6330,
+          6330
+        ],
+        "trainingCounts": [
+          2,
+          2
+        ]
+      },
+      {
+        "id": "HS207",
+        "a": "依耐",
+        "b": "疏勒",
+        "route": 650,
+        "rawDifference": 520,
+        "adjustedDifference": 690,
+        "rawExcess": 0,
+        "adjustedExcess": 40,
+        "groups": [
+          "依耐至罽宾连续条目",
+          "疏勒至龟兹连续条目"
+        ],
+        "offsets": [
+          7300,
+          7130
+        ],
+        "trainingCounts": [
+          3,
+          5
+        ]
+      },
+      {
+        "id": "HS217",
+        "a": "难兜",
+        "b": "无雷",
+        "route": 340,
+        "rawDifference": 385,
+        "adjustedDifference": 385,
+        "rawExcess": 45,
+        "adjustedExcess": 45,
+        "groups": [
+          "依耐至罽宾连续条目",
+          "依耐至罽宾连续条目"
+        ],
+        "offsets": [
+          6390,
+          6390
+        ],
+        "trainingCounts": [
+          2,
+          2
+        ]
+      },
+      {
+        "id": "HS218",
+        "a": "难兜",
+        "b": "罽宾",
+        "route": 330,
+        "rawDifference": 3990,
+        "adjustedDifference": 3990,
+        "rawExcess": 3660,
+        "adjustedExcess": 3660,
+        "groups": [
+          "依耐至罽宾连续条目",
+          "依耐至罽宾连续条目"
+        ],
+        "offsets": [
+          7452.5,
+          7452.5
+        ],
+        "trainingCounts": [
+          2,
+          2
+        ]
+      },
+      {
+        "id": "HS226",
+        "a": "罽宾",
+        "b": "乌秅",
+        "route": 2250,
+        "rawDifference": 1948,
+        "adjustedDifference": 3785.5,
+        "rawExcess": 0,
+        "adjustedExcess": 1535.5,
+        "groups": [
+          "依耐至罽宾连续条目",
+          "南道及其南支"
+        ],
+        "offsets": [
+          7420,
+          5582.5
+        ],
+        "trainingCounts": [
+          3,
+          8
+        ]
+      },
+      {
+        "id": "HS380",
+        "a": "大宛",
+        "b": "大月氏",
+        "route": 690,
+        "rawDifference": 709,
+        "adjustedDifference": 709,
+        "rawExcess": 19,
+        "adjustedExcess": 19,
+        "groups": [
+          "葱岭西诸国",
+          "葱岭西诸国"
+        ],
+        "offsets": [
+          6999,
+          6999
+        ],
+        "trainingCounts": [
+          3,
+          3
+        ]
+      },
+      {
+        "id": "HS413",
+        "a": "休循",
+        "b": "大宛",
+        "route": 920,
+        "rawDifference": 910,
+        "adjustedDifference": 910,
+        "rawExcess": 0,
+        "adjustedExcess": 0,
+        "groups": [
+          "葱岭西诸国",
+          "葱岭西诸国"
+        ],
+        "offsets": [
+          6860,
+          6860
+        ],
+        "trainingCounts": [
+          3,
+          3
+        ]
+      },
+      {
+        "id": "HS414",
+        "a": "休循",
+        "b": "大月氏",
+        "route": 1610,
+        "rawDifference": 1619,
+        "adjustedDifference": 1619,
+        "rawExcess": 9,
+        "adjustedExcess": 9,
+        "groups": [
+          "葱岭西诸国",
+          "葱岭西诸国"
+        ],
+        "offsets": [
+          6999,
+          6999
+        ],
+        "trainingCounts": [
+          3,
+          3
+        ]
+      },
+      {
+        "id": "HS426",
+        "a": "捐毒",
+        "b": "大宛",
+        "route": 1030,
+        "rawDifference": 1170,
+        "adjustedDifference": 1170,
+        "rawExcess": 140,
+        "adjustedExcess": 140,
+        "groups": [
+          "葱岭西诸国",
+          "葱岭西诸国"
+        ],
+        "offsets": [
+          6860,
+          6860
+        ],
+        "trainingCounts": [
+          3,
+          3
+        ]
+      },
+      {
+        "id": "HS435",
+        "a": "莎车",
+        "b": "疏勒",
+        "route": 560,
+        "rawDifference": 2536,
+        "adjustedDifference": 988.5,
+        "rawExcess": 1976,
+        "adjustedExcess": 428.5,
+        "groups": [
+          "南道及其南支",
+          "疏勒至龟兹连续条目"
+        ],
+        "offsets": [
+          5582.5,
+          7130
+        ],
+        "trainingCounts": [
+          8,
+          5
+        ]
+      },
+      {
+        "id": "HS436",
+        "a": "莎车",
+        "b": "蒲犁",
+        "route": 740,
+        "rawDifference": 650,
+        "adjustedDifference": 650,
+        "rawExcess": 0,
+        "adjustedExcess": 0,
+        "groups": [
+          "南道及其南支",
+          "南道及其南支"
+        ],
+        "offsets": [
+          5723,
+          5723
+        ],
+        "trainingCounts": [
+          7,
+          7
+        ]
+      },
+      {
+        "id": "HS456",
+        "a": "尉头",
+        "b": "捐毒",
+        "route": 1314,
+        "rawDifference": 1450,
+        "adjustedDifference": 1294.5,
+        "rawExcess": 136,
+        "adjustedExcess": 0,
+        "groups": [
+          "疏勒至龟兹连续条目",
+          "葱岭西诸国"
+        ],
+        "offsets": [
+          7130,
+          6974.5
+        ],
+        "trainingCounts": [
+          5,
+          4
+        ]
+      },
+      {
+        "id": "HS567",
+        "a": "姑墨",
+        "b": "龟兹",
+        "route": 670,
+        "rawDifference": 1671,
+        "adjustedDifference": 1671,
+        "rawExcess": 1001,
+        "adjustedExcess": 1001,
+        "groups": [
+          "疏勒至龟兹连续条目",
+          "疏勒至龟兹连续条目"
+        ],
+        "offsets": [
+          7159.5,
+          7159.5
+        ],
+        "trainingCounts": [
+          4,
+          4
+        ]
+      },
+      {
+        "id": "HS569",
+        "a": "温宿",
+        "b": "尉头",
+        "route": 300,
+        "rawDifference": 969,
+        "adjustedDifference": 969,
+        "rawExcess": 669,
+        "adjustedExcess": 669,
+        "groups": [
+          "疏勒至龟兹连续条目",
+          "疏勒至龟兹连续条目"
+        ],
+        "offsets": [
+          7135,
+          7135
+        ],
+        "trainingCounts": [
+          4,
+          4
+        ]
+      },
+      {
+        "id": "HS572",
+        "a": "温宿",
+        "b": "姑墨",
+        "route": 270,
+        "rawDifference": 359,
+        "adjustedDifference": 359,
+        "rawExcess": 89,
+        "adjustedExcess": 89,
+        "groups": [
+          "疏勒至龟兹连续条目",
+          "疏勒至龟兹连续条目"
+        ],
+        "offsets": [
+          7159.5,
+          7159.5
+        ],
+        "trainingCounts": [
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  "eastHan": {
+    "rows": [
+      {
+        "id": "HHS-C001",
+        "name": "拘弥",
+        "capital": 12800,
+        "p": 4900,
+        "delta": 7900,
+        "lo": 7900,
+        "hi": 17700,
+        "seat": "柳中"
+      },
+      {
+        "id": "HHS-C002",
+        "name": "于阗",
+        "capital": 11700,
+        "p": 5300,
+        "delta": 6400,
+        "lo": 6400,
+        "hi": 17000,
+        "seat": "柳中（承上候选）"
+      },
+      {
+        "id": "HHS-C005",
+        "name": "德若",
+        "capital": 12150,
+        "p": 3530,
+        "delta": 8620,
+        "lo": 8620,
+        "hi": 15680,
+        "seat": "柳中（承前候选）"
+      },
+      {
+        "id": "HHS-C013",
+        "name": "大月氏",
+        "capital": 16370,
+        "p": 6537,
+        "delta": 9833,
+        "lo": 9833,
+        "hi": 22907,
+        "seat": "柳中（承前候选）"
+      },
+      {
+        "id": "HHS-C025",
+        "name": "疏勒",
+        "capital": 10300,
+        "p": 5000,
+        "delta": 5300,
+        "lo": 5300,
+        "hi": 15300,
+        "seat": "柳中（承前候选）"
+      },
+      {
+        "id": "HHS-C026",
+        "name": "焉耆",
+        "capital": 8200,
+        "p": 800,
+        "delta": 7400,
+        "lo": 7400,
+        "hi": 9000,
+        "seat": "柳中（承前候选）"
+      },
+      {
+        "id": "HHS-C027",
+        "name": "蒲类",
+        "capital": 10490,
+        "p": 1290,
+        "delta": 9200,
+        "lo": 9200,
+        "hi": 11780,
+        "seat": "柳中（承前候选）"
+      },
+      {
+        "id": "HHS-C030",
+        "name": "东且弥",
+        "capital": 9250,
+        "p": 800,
+        "delta": 8450,
+        "lo": 8450,
+        "hi": 10050,
+        "seat": "柳中（承下候选）"
+      },
+      {
+        "id": "HHS-C031",
+        "name": "车师前部",
+        "capital": 9120,
+        "p": 80,
+        "delta": 9040,
+        "lo": 9040,
+        "hi": 9200,
+        "seat": "柳中"
+      },
+      {
+        "id": "HHS-C032",
+        "name": "车师后部",
+        "capital": 9620,
+        "p": 500,
+        "delta": 9120,
+        "lo": 9120,
+        "hi": 10120,
+        "seat": "柳中（承前候选）"
+      }
+    ],
+    "lower": 9833,
+    "upper": 9000
+  }
+}
