@@ -1,0 +1,1 @@
+李贤注摘录：https://www.millionbook.net/lszl/f/fanye/hhs/097.htm 第25、26、18行（本地1—3）；另核文林社27、25行。现代网络转录，不是原书影印。
