@@ -1,0 +1,1 @@
+实际读取 https://skqs.dazhishi.com/show_gldrnkandz.html 第88、89行（本地1—2），保留行首全角缩进及貢稅滅少、末句标点。末尾加换行。网络李贤注本，本段未见夹注；不视为独立物理底本。Git blob SHA 校验。
