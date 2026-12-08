@@ -1,0 +1,1 @@
+实际读取 https://zh.wikisource.org/wiki/後漢書/卷88 第279、281、283、285、286行（本地1—5），省段间空行，末尾加换行。与 https://skqs.dazhishi.com/show_gldrnkandz.html 第83—87行对照；本段无独立夹注，諡/謚、嶺/領、併/并等异文不覆盖主本。网页可见文本摘录，不是网页原字节或古刻本校勘。Git blob SHA 校验。
