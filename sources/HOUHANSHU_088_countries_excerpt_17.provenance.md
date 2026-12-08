@@ -1,0 +1,1 @@
+实际核读 https://zh.wikisource.org/wiki/後漢書/卷88 第340、341、342、346、347行（本地1—5；oldid=2642024）；略段间空行及论赞标题，末尾加换行。主本軍師、閶吾陸穀等保留。网页可见文本非原网页字节；另本 HOUHANSHU_088_countries_excerpt_17_lixian_version.txt。Git blob SHA校验，未校古刻本。
