@@ -1,0 +1,1 @@
+实际读取 https://zh.wikisource.org/wiki/後漢書/卷88 第247、249、251、256行（本地1—4），省段间空行及标题，末尾加换行，保留夹注原位置。对照 https://skqs.dazhishi.com/show_gldrnkandz.html 第73—78行，不以对照本改字。网页可见文本摘录，非原网页字节、非古本校勘。Git blob SHA 校验内容。李贤注另索引 HOUHANSHU_088_Lixian_countries_excerpt_08.txt。
