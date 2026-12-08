@@ -1,0 +1,26 @@
+import fs from "node:fs";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+export function analyze(s,e){
+ const parse=s=>{const l=s.trimEnd().split(/\r?\n/),h=l.shift().split("\t");return l.map(x=>Object.fromEntries(h.map((k,i)=>[k,x.split("\t")[i]])))};
+ const E=parse(e),S=parse(s),M=new Map(E.map(x=>[x.name,x])),num=x=>/^\d+$/.test(x||"")?+x:null,fields=["chang_an_li","protectorate_li"];
+ const pairs=new Map();
+ for(const x of S){const a=M.get(x.subject),b=M.get(x.object),m=/^(?:当汉道冲，)?(?:(?:东北|西北|东南|西南|东|西|南|北))?(?:至|通|接|去|距|行)?(\d+)里$/.exec(x.relation);if(!a||!b||!m||a===b)continue;const v=+m[1],k=[a.entity_id,b.entity_id].sort().join("|")+":"+v;if(!pairs.has(k))pairs.set(k,{a:a.name,b:b.name,aId:a.entity_id,bId:b.entity_id,length:v,records:[],checks:{}});pairs.get(k).records.push({id:x.id,source:x.source,line:x.local_line,subject:x.subject,object:x.object,relation:x.relation,quote:x.original_text});}
+ const edges=[...pairs.values()];for(const x of edges)for(const key of fields){const a=num(M.get(x.a)[key]),b=num(M.get(x.b)[key]);x.checks[key]=a===null||b===null?null:{distances:[a,b],difference:Math.abs(a-b),residual:Math.abs(a-b)-x.length,excess:Math.max(0,Math.abs(a-b)-x.length)}}
+ const dual=edges.filter(x=>fields.every(k=>x.checks[k]!==null));
+ const summary=(rows,t=0)=>{const out={both:0,capitalOnly:0,protectorateOnly:0,neither:0};for(const x of rows){const [a,b]=fields.map(k=>x.checks[k].residual<=t);out[a?(b?"both":"capitalOnly"):(b?"protectorateOnly":"neither")]++}return out};
+ const residuals=fields.map(k=>({field:k,total:dual.length,pass:dual.filter(x=>x.checks[k].residual<=0).length,exact:dual.filter(x=>x.checks[k].residual===0).map(x=>x.records[0].id),conflicts:dual.filter(x=>x.checks[k].excess>0).length,excessSum:dual.reduce((s,x)=>s+x.checks[k].excess,0)}));
+ const suffix=fields.map(k=>{const rows=E.filter(x=>num(x[k])!==null),hist={};for(const x of rows){const z=String(+x[k]%10);hist[z]=(hist[z]||0)+1}return {field:k,n:rows.length,lastDigit:hist,ending87:rows.filter(x=>+x[k]%100===87).map(x=>({id:x.entity_id,name:x.name,value:+x[k],source:x.source,line:x.local_line}))}});
+ // Two independently anchored graphs: shortest path to anchor via observed roads and other anchor records.
+ // Only a diagnostic for undirected common shortest-route assumption; do not replace raw distances.
+ function shortest(start,es,omit=-1){const dist=new Map([[start,0]]),prev=new Map(),visited=new Set();while(true){let u=null,du=Infinity;for(const [k,v] of dist)if(!visited.has(k)&&v<du){u=k;du=v}if(u===null)break;visited.add(u);for(let i=0;i<es.length;i++){if(i===omit)continue;const x=es[i],v=x.a===u?x.b:x.b===u?x.a:null;if(v!==null&&du+x.length<(dist.get(v)??Infinity)){dist.set(v,du+x.length);prev.set(v,{from:u,edge:x.id})}}}return {dist,path:(end)=>{if(!dist.has(end))return null;const p=[];for(let u=end;u!==start;){const x=prev.get(u);if(!x)throw Error("path");p.unshift(x.edge);u=x.from}return p}}}
+ const roads=edges.map(x=>({a:x.aId,b:x.bId,length:x.length,id:x.records.map(z=>z.id).join("/")}));const pure=[];for(let i=0;i<roads.length;i++){const x=roads[i],q=shortest(x.a,roads,i),v=q.dist.get(x.b);if(v!==undefined&&v<x.length)pure.push({id:x.id,recorded:x.length,alternative:v,witness:q.path(x.b)})}
+ const networks=fields.map(field=>{const anchor="ANCHOR:"+field,arcs=E.filter(x=>num(x[field])!==null).map(x=>({a:anchor,b:x.entity_id,length:+x[field],id:x.entity_id+"."+field})),all=[...roads,...arcs];const q=shortest(anchor,all);const records=E.filter(x=>num(x[field])!==null).map(x=>({name:x.name,id:x.entity_id,recorded:+x[field],conditionalShortest:q.dist.get(x.entity_id),excess:+x[field]-q.dist.get(x.entity_id),witness:q.path(x.entity_id)}));return {field,anchor,roadCount:roads.length,anchorCount:arcs.length,conflictingAnchorRecords:records.filter(x=>x.excess>0).length,records}});
+ // Explicit city endpoint can be matched to named seat, but retained as sensitivity only.
+ const extra=S.find(x=>x.id==="HS412"),a=M.get("休循"),b=M.get("捐毒");if(!extra||b.seat!=="衍敦谷")throw Error("seat mapping changed");
+ const seatCandidate={id:extra.id,a:a.name,b:b.name,endpoint:extra.object,quote:extra.original_text,assumption:"王治衍敦谷与道路终点同一；另端国名视作王治",length:260,capitalDifference:Math.abs(+a.chang_an_li-+b.chang_an_li),protectorateDifference:Math.abs(+a.protectorate_li-+b.protectorate_li)};
+ return {version:"0.3",scope:"西汉国家表精确里数、严格国名端点、HS087显式复合前缀；未纳入约数、日程、未消歧城市/地区端点。相同无向端点及数值合并但不删除原引句；不同数值不合并。",assumptions:"同期、同端点、同单位、无向最短路仅为压力测试，不能作为原史实或直接更改数值。",edgeCount:edges.length,dualCount:dual.length,classes:summary(dual),tolerance:[0,10,50,100,250,500].map(t=>({t,...summary(dual,t),capitalConflicts:dual.filter(x=>x.checks.chang_an_li.residual>t).length,protectorateConflicts:dual.filter(x=>x.checks.protectorate_li.residual>t).length})),sensitivityExcludeHS590:summary(dual.filter(x=>!x.records.some(z=>z.id==="HS590"))),residuals,suffix,edges,pureRoadShorterPaths:pure,networks,seatCandidate};
+}
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+console.log(JSON.stringify(analyze(read("constraints/HANSHU_096A.tsv"),read("entities/HANSHU_096A_countries.tsv")),null,2));

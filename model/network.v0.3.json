@@ -1,0 +1,2497 @@
+{
+  "version": "0.3",
+  "scope": "西汉国家表精确里数、严格国名端点、HS087显式复合前缀；未纳入约数、日程、未消歧城市/地区端点。相同无向端点及数值合并但不删除原引句；不同数值不合并。",
+  "assumptions": "同期、同端点、同单位、无向最短路仅为压力测试，不能作为原史实或直接更改数值。",
+  "edgeCount": 36,
+  "dualCount": 32,
+  "classes": {
+    "both": 8,
+    "capitalOnly": 13,
+    "protectorateOnly": 5,
+    "neither": 6
+  },
+  "tolerance": [
+    {
+      "t": 0,
+      "both": 8,
+      "capitalOnly": 13,
+      "protectorateOnly": 5,
+      "neither": 6,
+      "capitalConflicts": 11,
+      "protectorateConflicts": 19
+    },
+    {
+      "t": 10,
+      "both": 10,
+      "capitalOnly": 11,
+      "protectorateOnly": 5,
+      "neither": 6,
+      "capitalConflicts": 11,
+      "protectorateConflicts": 17
+    },
+    {
+      "t": 50,
+      "both": 11,
+      "capitalOnly": 12,
+      "protectorateOnly": 6,
+      "neither": 3,
+      "capitalConflicts": 9,
+      "protectorateConflicts": 15
+    },
+    {
+      "t": 100,
+      "both": 14,
+      "capitalOnly": 10,
+      "protectorateOnly": 5,
+      "neither": 3,
+      "capitalConflicts": 8,
+      "protectorateConflicts": 13
+    },
+    {
+      "t": 250,
+      "both": 18,
+      "capitalOnly": 8,
+      "protectorateOnly": 4,
+      "neither": 2,
+      "capitalConflicts": 6,
+      "protectorateConflicts": 10
+    },
+    {
+      "t": 500,
+      "both": 21,
+      "capitalOnly": 8,
+      "protectorateOnly": 2,
+      "neither": 1,
+      "capitalConflicts": 3,
+      "protectorateConflicts": 9
+    }
+  ],
+  "sensitivityExcludeHS590": {
+    "both": 8,
+    "capitalOnly": 13,
+    "protectorateOnly": 4,
+    "neither": 6
+  },
+  "residuals": [
+    {
+      "field": "chang_an_li",
+      "total": 32,
+      "pass": 21,
+      "exact": [
+        "HS087",
+        "HS096",
+        "HS125",
+        "HS133",
+        "HS143",
+        "HS226",
+        "HS567",
+        "HS569"
+      ],
+      "conflicts": 11,
+      "excessSum": 6375
+    },
+    {
+      "field": "protectorate_li",
+      "total": 32,
+      "pass": 13,
+      "exact": [
+        "HS644",
+        "HS646"
+      ],
+      "conflicts": 19,
+      "excessSum": 16198
+    }
+  ],
+  "suffix": [
+    {
+      "field": "chang_an_li",
+      "n": 49,
+      "lastDigit": {
+        "0": 49
+      },
+      "ending87": []
+    },
+    {
+      "field": "protectorate_li",
+      "n": 39,
+      "lastDigit": {
+        "0": 11,
+        "1": 6,
+        "2": 3,
+        "3": 2,
+        "5": 2,
+        "6": 3,
+        "7": 9,
+        "8": 3
+      },
+      "ending87": [
+        {
+          "id": "HS-C039",
+          "name": "卑陆",
+          "value": 1287,
+          "source": "HANSHU_096B_countries_excerpt_06",
+          "line": "2"
+        },
+        {
+          "id": "HS-C043",
+          "name": "蒲类",
+          "value": 1387,
+          "source": "HANSHU_096B_countries_excerpt_07",
+          "line": "1"
+        },
+        {
+          "id": "HS-C045",
+          "name": "西且弥",
+          "value": 1487,
+          "source": "HANSHU_096B_countries_excerpt_07",
+          "line": "3"
+        },
+        {
+          "id": "HS-C046",
+          "name": "东且弥",
+          "value": 1587,
+          "source": "HANSHU_096B_countries_excerpt_07",
+          "line": "4"
+        },
+        {
+          "id": "HS-C047",
+          "name": "劫国",
+          "value": 1487,
+          "source": "HANSHU_096B_countries_excerpt_07",
+          "line": "5"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "a": "鄯善",
+      "b": "山国",
+      "aId": "HS-C002",
+      "bId": "HS-C049",
+      "length": 1365,
+      "records": [
+        {
+          "id": "HS073",
+          "source": "HANSHU_096A_countries_excerpt_03",
+          "line": "2",
+          "subject": "鄯善",
+          "object": "山国",
+          "relation": "至1365里",
+          "quote": "至山國千三百六十五里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            6100,
+            7170
+          ],
+          "difference": 1070,
+          "residual": -295,
+          "excess": 0
+        },
+        "protectorate_li": null
+      }
+    },
+    {
+      "a": "鄯善",
+      "b": "且末",
+      "aId": "HS-C002",
+      "bId": "HS-C003",
+      "length": 720,
+      "records": [
+        {
+          "id": "HS087",
+          "source": "HANSHU_096A_countries_excerpt_03",
+          "line": "7",
+          "subject": "鄯善",
+          "object": "且末",
+          "relation": "当汉道冲，西通720里",
+          "quote": "鄯善當漢道衝，西通且末七百二十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            6100,
+            6820
+          ],
+          "difference": 720,
+          "residual": 0,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            1785,
+            2258
+          ],
+          "difference": 473,
+          "residual": -247,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "且末",
+      "b": "精绝",
+      "aId": "HS-C003",
+      "bId": "HS-C005",
+      "length": 2000,
+      "records": [
+        {
+          "id": "HS096",
+          "source": "HANSHU_096A_countries_excerpt_03",
+          "line": "8",
+          "subject": "且末",
+          "object": "精绝",
+          "relation": "西通2000里",
+          "quote": "西通精絕二千里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            6820,
+            8820
+          ],
+          "difference": 2000,
+          "residual": 0,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            2258,
+            2723
+          ],
+          "difference": 465,
+          "residual": -1535,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "精绝",
+      "b": "扜弥",
+      "aId": "HS-C005",
+      "bId": "HS-C007",
+      "length": 460,
+      "records": [
+        {
+          "id": "HS125",
+          "source": "HANSHU_096A_countries_excerpt_04",
+          "line": "2",
+          "subject": "精绝",
+          "object": "扜弥",
+          "relation": "西通460里",
+          "quote": "西通扜彌四百六十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            8820,
+            9280
+          ],
+          "difference": 460,
+          "residual": 0,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            2723,
+            3553
+          ],
+          "difference": 830,
+          "residual": 370,
+          "excess": 370
+        }
+      }
+    },
+    {
+      "a": "扜弥",
+      "b": "于阗",
+      "aId": "HS-C007",
+      "bId": "HS-C009",
+      "length": 390,
+      "records": [
+        {
+          "id": "HS133",
+          "source": "HANSHU_096A_countries_excerpt_04",
+          "line": "4",
+          "subject": "扜弥",
+          "object": "于阗",
+          "relation": "西通390里",
+          "quote": "西通于闐三百九十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            9280,
+            9670
+          ],
+          "difference": 390,
+          "residual": 0,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            3553,
+            3947
+          ],
+          "difference": 394,
+          "residual": 4,
+          "excess": 4
+        }
+      }
+    },
+    {
+      "a": "于阗",
+      "b": "皮山",
+      "aId": "HS-C009",
+      "bId": "HS-C010",
+      "length": 380,
+      "records": [
+        {
+          "id": "HS143",
+          "source": "HANSHU_096A_countries_excerpt_04",
+          "line": "6",
+          "subject": "于阗",
+          "object": "皮山",
+          "relation": "西通380里",
+          "quote": "西通皮山三百八十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            9670,
+            10050
+          ],
+          "difference": 380,
+          "residual": 0,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            3947,
+            4292
+          ],
+          "difference": 345,
+          "residual": -35,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "皮山",
+      "b": "乌秅",
+      "aId": "HS-C010",
+      "bId": "HS-C011",
+      "length": 1340,
+      "records": [
+        {
+          "id": "HS160",
+          "source": "HANSHU_096A_countries_excerpt_05",
+          "line": "1",
+          "subject": "皮山",
+          "object": "乌秅",
+          "relation": "西南至1340里",
+          "quote": "西南至烏秅國千三百四十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            10050,
+            9950
+          ],
+          "difference": 100,
+          "residual": -1240,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            4292,
+            4892
+          ],
+          "difference": 600,
+          "residual": -740,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "皮山",
+      "b": "姑墨",
+      "aId": "HS-C010",
+      "bId": "HS-C032",
+      "length": 1450,
+      "records": [
+        {
+          "id": "HS162",
+          "source": "HANSHU_096A_countries_excerpt_05",
+          "line": "1",
+          "subject": "皮山",
+          "object": "姑墨",
+          "relation": "北至1450里",
+          "quote": "北至姑墨千四百五十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            10050,
+            8150
+          ],
+          "difference": 1900,
+          "residual": 450,
+          "excess": 450
+        },
+        "protectorate_li": {
+          "distances": [
+            4292,
+            2021
+          ],
+          "difference": 2271,
+          "residual": 821,
+          "excess": 821
+        }
+      }
+    },
+    {
+      "a": "皮山",
+      "b": "莎车",
+      "aId": "HS-C010",
+      "bId": "HS-C028",
+      "length": 380,
+      "records": [
+        {
+          "id": "HS164",
+          "source": "HANSHU_096A_countries_excerpt_05",
+          "line": "1",
+          "subject": "皮山",
+          "object": "莎车",
+          "relation": "西北通380里",
+          "quote": "西北通莎車三百八十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            10050,
+            9950
+          ],
+          "difference": 100,
+          "residual": -280,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            4292,
+            4746
+          ],
+          "difference": 454,
+          "residual": 74,
+          "excess": 74
+        }
+      }
+    },
+    {
+      "a": "蒲犁",
+      "b": "莎车",
+      "aId": "HS-C013",
+      "bId": "HS-C028",
+      "length": 540,
+      "records": [
+        {
+          "id": "HS185",
+          "source": "HANSHU_096A_countries_excerpt_05",
+          "line": "4",
+          "subject": "蒲犁",
+          "object": "莎车",
+          "relation": "东至540里",
+          "quote": "東至莎車五百四十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            9550,
+            9950
+          ],
+          "difference": 400,
+          "residual": -140,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            5396,
+            4746
+          ],
+          "difference": 650,
+          "residual": 110,
+          "excess": 110
+        }
+      }
+    },
+    {
+      "a": "蒲犁",
+      "b": "疏勒",
+      "aId": "HS-C013",
+      "bId": "HS-C029",
+      "length": 550,
+      "records": [
+        {
+          "id": "HS186",
+          "source": "HANSHU_096A_countries_excerpt_05",
+          "line": "4",
+          "subject": "蒲犁",
+          "object": "疏勒",
+          "relation": "北至550里",
+          "quote": "北至疏勒五百五十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            9550,
+            9350
+          ],
+          "difference": 200,
+          "residual": -350,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            5396,
+            2210
+          ],
+          "difference": 3186,
+          "residual": 2636,
+          "excess": 2636
+        }
+      }
+    },
+    {
+      "a": "蒲犁",
+      "b": "无雷",
+      "aId": "HS-C013",
+      "bId": "HS-C015",
+      "length": 540,
+      "records": [
+        {
+          "id": "HS188",
+          "source": "HANSHU_096A_countries_excerpt_05",
+          "line": "4",
+          "subject": "蒲犁",
+          "object": "无雷",
+          "relation": "西至540里",
+          "quote": "西至無雷五百四十里"
+        },
+        {
+          "id": "HS210",
+          "source": "HANSHU_096A_countries_excerpt_06",
+          "line": "2",
+          "subject": "无雷",
+          "object": "蒲犁",
+          "relation": "南至540里",
+          "quote": "南至蒲犂五百四十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            9550,
+            9950
+          ],
+          "difference": 400,
+          "residual": -140,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            5396,
+            2465
+          ],
+          "difference": 2931,
+          "residual": 2391,
+          "excess": 2391
+        }
+      }
+    },
+    {
+      "a": "依耐",
+      "b": "莎车",
+      "aId": "HS-C014",
+      "bId": "HS-C028",
+      "length": 540,
+      "records": [
+        {
+          "id": "HS205",
+          "source": "HANSHU_096A_countries_excerpt_06",
+          "line": "1",
+          "subject": "依耐",
+          "object": "莎车",
+          "relation": "至540里",
+          "quote": "至莎車五百四十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            10150,
+            9950
+          ],
+          "difference": 200,
+          "residual": -340,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            2730,
+            4746
+          ],
+          "difference": 2016,
+          "residual": 1476,
+          "excess": 1476
+        }
+      }
+    },
+    {
+      "a": "依耐",
+      "b": "无雷",
+      "aId": "HS-C014",
+      "bId": "HS-C015",
+      "length": 540,
+      "records": [
+        {
+          "id": "HS206",
+          "source": "HANSHU_096A_countries_excerpt_06",
+          "line": "1",
+          "subject": "依耐",
+          "object": "无雷",
+          "relation": "至540里",
+          "quote": "至無雷五百四十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            10150,
+            9950
+          ],
+          "difference": 200,
+          "residual": -340,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            2730,
+            2465
+          ],
+          "difference": 265,
+          "residual": -275,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "依耐",
+      "b": "疏勒",
+      "aId": "HS-C014",
+      "bId": "HS-C029",
+      "length": 650,
+      "records": [
+        {
+          "id": "HS207",
+          "source": "HANSHU_096A_countries_excerpt_06",
+          "line": "1",
+          "subject": "依耐",
+          "object": "疏勒",
+          "relation": "北至650里",
+          "quote": "北至疏勒六百五十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            10150,
+            9350
+          ],
+          "difference": 800,
+          "residual": 150,
+          "excess": 150
+        },
+        "protectorate_li": {
+          "distances": [
+            2730,
+            2210
+          ],
+          "difference": 520,
+          "residual": -130,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "难兜",
+      "b": "无雷",
+      "aId": "HS-C016",
+      "bId": "HS-C015",
+      "length": 340,
+      "records": [
+        {
+          "id": "HS217",
+          "source": "HANSHU_096A_countries_excerpt_06",
+          "line": "3",
+          "subject": "难兜",
+          "object": "无雷",
+          "relation": "西至340里",
+          "quote": "西至無雷三百四十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            10150,
+            9950
+          ],
+          "difference": 200,
+          "residual": -140,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            2850,
+            2465
+          ],
+          "difference": 385,
+          "residual": 45,
+          "excess": 45
+        }
+      }
+    },
+    {
+      "a": "难兜",
+      "b": "罽宾",
+      "aId": "HS-C016",
+      "bId": "HS-C017",
+      "length": 330,
+      "records": [
+        {
+          "id": "HS218",
+          "source": "HANSHU_096A_countries_excerpt_06",
+          "line": "3",
+          "subject": "难兜",
+          "object": "罽宾",
+          "relation": "西南至330里",
+          "quote": "西南至罽賔三百三十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            10150,
+            12200
+          ],
+          "difference": 2050,
+          "residual": 1720,
+          "excess": 1720
+        },
+        "protectorate_li": {
+          "distances": [
+            2850,
+            6840
+          ],
+          "difference": 3990,
+          "residual": 3660,
+          "excess": 3660
+        }
+      }
+    },
+    {
+      "a": "罽宾",
+      "b": "乌秅",
+      "aId": "HS-C017",
+      "bId": "HS-C011",
+      "length": 2250,
+      "records": [
+        {
+          "id": "HS226",
+          "source": "HANSHU_096A_countries_excerpt_06",
+          "line": "4",
+          "subject": "罽宾",
+          "object": "乌秅",
+          "relation": "东至2250里",
+          "quote": "東至烏秅國二千二百五十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            12200,
+            9950
+          ],
+          "difference": 2250,
+          "residual": 0,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            6840,
+            4892
+          ],
+          "difference": 1948,
+          "residual": -302,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "大宛",
+      "b": "大月氏",
+      "aId": "HS-C024",
+      "bId": "HS-C021",
+      "length": 690,
+      "records": [
+        {
+          "id": "HS380",
+          "source": "HANSHU_096A_countries_excerpt_10",
+          "line": "1",
+          "subject": "大宛",
+          "object": "大月氏",
+          "relation": "西南至690里",
+          "quote": "西南至大月氏六百九十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            12550,
+            11600
+          ],
+          "difference": 950,
+          "residual": 260,
+          "excess": 260
+        },
+        "protectorate_li": {
+          "distances": [
+            4031,
+            4740
+          ],
+          "difference": 709,
+          "residual": 19,
+          "excess": 19
+        }
+      }
+    },
+    {
+      "a": "休循",
+      "b": "大宛",
+      "aId": "HS-C026",
+      "bId": "HS-C024",
+      "length": 920,
+      "records": [
+        {
+          "id": "HS413",
+          "source": "HANSHU_096A_countries_excerpt_11",
+          "line": "2",
+          "subject": "休循",
+          "object": "大宛",
+          "relation": "西北至920里",
+          "quote": "西北至大宛國九百二十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            10210,
+            12550
+          ],
+          "difference": 2340,
+          "residual": 1420,
+          "excess": 1420
+        },
+        "protectorate_li": {
+          "distances": [
+            3121,
+            4031
+          ],
+          "difference": 910,
+          "residual": -10,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "休循",
+      "b": "大月氏",
+      "aId": "HS-C026",
+      "bId": "HS-C021",
+      "length": 1610,
+      "records": [
+        {
+          "id": "HS414",
+          "source": "HANSHU_096A_countries_excerpt_11",
+          "line": "2",
+          "subject": "休循",
+          "object": "大月氏",
+          "relation": "西至1610里",
+          "quote": "西至大月氏千六百一十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            10210,
+            11600
+          ],
+          "difference": 1390,
+          "residual": -220,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            3121,
+            4740
+          ],
+          "difference": 1619,
+          "residual": 9,
+          "excess": 9
+        }
+      }
+    },
+    {
+      "a": "捐毒",
+      "b": "大宛",
+      "aId": "HS-C027",
+      "bId": "HS-C024",
+      "length": 1030,
+      "records": [
+        {
+          "id": "HS426",
+          "source": "HANSHU_096A_countries_excerpt_11",
+          "line": "3",
+          "subject": "捐毒",
+          "object": "大宛",
+          "relation": "西北至1030里",
+          "quote": "西北至大宛千三十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            9860,
+            12550
+          ],
+          "difference": 2690,
+          "residual": 1660,
+          "excess": 1660
+        },
+        "protectorate_li": {
+          "distances": [
+            2861,
+            4031
+          ],
+          "difference": 1170,
+          "residual": 140,
+          "excess": 140
+        }
+      }
+    },
+    {
+      "a": "莎车",
+      "b": "疏勒",
+      "aId": "HS-C028",
+      "bId": "HS-C029",
+      "length": 560,
+      "records": [
+        {
+          "id": "HS435",
+          "source": "HANSHU_096A_countries_excerpt_12",
+          "line": "1",
+          "subject": "莎车",
+          "object": "疏勒",
+          "relation": "西至560里",
+          "quote": "西至疏勒五百六十里"
+        },
+        {
+          "id": "HS448",
+          "source": "HANSHU_096A_countries_excerpt_12",
+          "line": "3",
+          "subject": "疏勒",
+          "object": "莎车",
+          "relation": "南至560里",
+          "quote": "南至莎車五百六十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            9950,
+            9350
+          ],
+          "difference": 600,
+          "residual": 40,
+          "excess": 40
+        },
+        "protectorate_li": {
+          "distances": [
+            4746,
+            2210
+          ],
+          "difference": 2536,
+          "residual": 1976,
+          "excess": 1976
+        }
+      }
+    },
+    {
+      "a": "莎车",
+      "b": "蒲犁",
+      "aId": "HS-C028",
+      "bId": "HS-C013",
+      "length": 740,
+      "records": [
+        {
+          "id": "HS436",
+          "source": "HANSHU_096A_countries_excerpt_12",
+          "line": "1",
+          "subject": "莎车",
+          "object": "蒲犁",
+          "relation": "西南至740里",
+          "quote": "西南至蒲犂七百四十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            9950,
+            9550
+          ],
+          "difference": 400,
+          "residual": -340,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            4746,
+            5396
+          ],
+          "difference": 650,
+          "residual": -90,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "尉头",
+      "b": "捐毒",
+      "aId": "HS-C030",
+      "bId": "HS-C027",
+      "length": 1314,
+      "records": [
+        {
+          "id": "HS456",
+          "source": "HANSHU_096A_countries_excerpt_12",
+          "line": "4",
+          "subject": "尉头",
+          "object": "捐毒",
+          "relation": "西至1314里",
+          "quote": "西至捐毒千三百一十四里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            8650,
+            9860
+          ],
+          "difference": 1210,
+          "residual": -104,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            1411,
+            2861
+          ],
+          "difference": 1450,
+          "residual": 136,
+          "excess": 136
+        }
+      }
+    },
+    {
+      "a": "姑墨",
+      "b": "龟兹",
+      "aId": "HS-C032",
+      "bId": "HS-C034",
+      "length": 670,
+      "records": [
+        {
+          "id": "HS567",
+          "source": "HANSHU_096B_countries_excerpt_03",
+          "line": "1",
+          "subject": "姑墨",
+          "object": "龟兹",
+          "relation": "东通670里",
+          "quote": "東通龜茲六百七十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            8150,
+            7480
+          ],
+          "difference": 670,
+          "residual": 0,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            2021,
+            350
+          ],
+          "difference": 1671,
+          "residual": 1001,
+          "excess": 1001
+        }
+      }
+    },
+    {
+      "a": "温宿",
+      "b": "尉头",
+      "aId": "HS-C033",
+      "bId": "HS-C030",
+      "length": 300,
+      "records": [
+        {
+          "id": "HS569",
+          "source": "HANSHU_096B_countries_excerpt_03",
+          "line": "2",
+          "subject": "温宿",
+          "object": "尉头",
+          "relation": "西至300里",
+          "quote": "西至尉頭三百里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            8350,
+            8650
+          ],
+          "difference": 300,
+          "residual": 0,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            2380,
+            1411
+          ],
+          "difference": 969,
+          "residual": 669,
+          "excess": 669
+        }
+      }
+    },
+    {
+      "a": "温宿",
+      "b": "姑墨",
+      "aId": "HS-C033",
+      "bId": "HS-C032",
+      "length": 270,
+      "records": [
+        {
+          "id": "HS572",
+          "source": "HANSHU_096B_countries_excerpt_03",
+          "line": "2",
+          "subject": "温宿",
+          "object": "姑墨",
+          "relation": "东通270里",
+          "quote": "東通姑墨二百七十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            8350,
+            8150
+          ],
+          "difference": 200,
+          "residual": -70,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            2380,
+            2021
+          ],
+          "difference": 359,
+          "residual": 89,
+          "excess": 89
+        }
+      }
+    },
+    {
+      "a": "龟兹",
+      "b": "尉犁",
+      "aId": "HS-C034",
+      "bId": "HS-C035",
+      "length": 650,
+      "records": [
+        {
+          "id": "HS590",
+          "source": "HANSHU_096B_countries_excerpt_03",
+          "line": "7",
+          "subject": "龟兹",
+          "object": "尉犁",
+          "relation": "东通650里",
+          "quote": "東通尉犂六百五十里。"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            7480,
+            6750
+          ],
+          "difference": 730,
+          "residual": 80,
+          "excess": 80
+        },
+        "protectorate_li": {
+          "distances": [
+            350,
+            300
+          ],
+          "difference": 50,
+          "residual": -600,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "危须",
+      "b": "焉耆",
+      "aId": "HS-C036",
+      "bId": "HS-C037",
+      "length": 100,
+      "records": [
+        {
+          "id": "HS644",
+          "source": "HANSHU_096B_countries_excerpt_05",
+          "line": "2",
+          "subject": "危须",
+          "object": "焉耆",
+          "relation": "至100里",
+          "quote": "至焉耆百里。"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            7290,
+            7300
+          ],
+          "difference": 10,
+          "residual": -90,
+          "excess": 0
+        },
+        "protectorate_li": {
+          "distances": [
+            500,
+            400
+          ],
+          "difference": 100,
+          "residual": 0,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "焉耆",
+      "b": "尉犁",
+      "aId": "HS-C037",
+      "bId": "HS-C035",
+      "length": 100,
+      "records": [
+        {
+          "id": "HS646",
+          "source": "HANSHU_096B_countries_excerpt_05",
+          "line": "3",
+          "subject": "焉耆",
+          "object": "尉犁",
+          "relation": "南至100里",
+          "quote": "南至尉犂百里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            7300,
+            6750
+          ],
+          "difference": 550,
+          "residual": 450,
+          "excess": 450
+        },
+        "protectorate_li": {
+          "distances": [
+            400,
+            300
+          ],
+          "difference": 100,
+          "residual": 0,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "狐胡",
+      "b": "焉耆",
+      "aId": "HS-C048",
+      "bId": "HS-C037",
+      "length": 770,
+      "records": [
+        {
+          "id": "HS708",
+          "source": "HANSHU_096B_countries_excerpt_08",
+          "line": "1",
+          "subject": "狐胡",
+          "object": "焉耆",
+          "relation": "至770里",
+          "quote": "至焉耆七百七十里。"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            8200,
+            7300
+          ],
+          "difference": 900,
+          "residual": 130,
+          "excess": 130
+        },
+        "protectorate_li": {
+          "distances": [
+            1147,
+            400
+          ],
+          "difference": 747,
+          "residual": -23,
+          "excess": 0
+        }
+      }
+    },
+    {
+      "a": "山国",
+      "b": "尉犁",
+      "aId": "HS-C049",
+      "bId": "HS-C035",
+      "length": 240,
+      "records": [
+        {
+          "id": "HS713",
+          "source": "HANSHU_096B_countries_excerpt_08",
+          "line": "2",
+          "subject": "山国",
+          "object": "尉犁",
+          "relation": "西至240里",
+          "quote": "西至尉犂二百四十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            7170,
+            6750
+          ],
+          "difference": 420,
+          "residual": 180,
+          "excess": 180
+        },
+        "protectorate_li": null
+      }
+    },
+    {
+      "a": "山国",
+      "b": "焉耆",
+      "aId": "HS-C049",
+      "bId": "HS-C037",
+      "length": 160,
+      "records": [
+        {
+          "id": "HS714",
+          "source": "HANSHU_096B_countries_excerpt_08",
+          "line": "2",
+          "subject": "山国",
+          "object": "焉耆",
+          "relation": "西北至160里",
+          "quote": "西北至焉耆百六十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            7170,
+            7300
+          ],
+          "difference": 130,
+          "residual": -30,
+          "excess": 0
+        },
+        "protectorate_li": null
+      }
+    },
+    {
+      "a": "山国",
+      "b": "危须",
+      "aId": "HS-C049",
+      "bId": "HS-C036",
+      "length": 260,
+      "records": [
+        {
+          "id": "HS715",
+          "source": "HANSHU_096B_countries_excerpt_08",
+          "line": "2",
+          "subject": "山国",
+          "object": "危须",
+          "relation": "西至260里",
+          "quote": "西至危須二百六十里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            7170,
+            7290
+          ],
+          "difference": 120,
+          "residual": -140,
+          "excess": 0
+        },
+        "protectorate_li": null
+      }
+    },
+    {
+      "a": "车师前国",
+      "b": "焉耆",
+      "aId": "HS-C050",
+      "bId": "HS-C037",
+      "length": 835,
+      "records": [
+        {
+          "id": "HS726",
+          "source": "HANSHU_096B_countries_excerpt_09",
+          "line": "1",
+          "subject": "车师前国",
+          "object": "焉耆",
+          "relation": "至835里",
+          "quote": "至焉耆八百三十五里"
+        }
+      ],
+      "checks": {
+        "chang_an_li": {
+          "distances": [
+            8150,
+            7300
+          ],
+          "difference": 850,
+          "residual": 15,
+          "excess": 15
+        },
+        "protectorate_li": {
+          "distances": [
+            1807,
+            400
+          ],
+          "difference": 1407,
+          "residual": 572,
+          "excess": 572
+        }
+      }
+    }
+  ],
+  "pureRoadShorterPaths": [
+    {
+      "id": "HS436",
+      "recorded": 740,
+      "alternative": 540,
+      "witness": [
+        "HS185"
+      ]
+    }
+  ],
+  "networks": [
+    {
+      "field": "chang_an_li",
+      "anchor": "ANCHOR:chang_an_li",
+      "roadCount": 36,
+      "anchorCount": 49,
+      "conflictingAnchorRecords": 15,
+      "records": [
+        {
+          "name": "婼羌",
+          "id": "HS-C001",
+          "recorded": 6300,
+          "conditionalShortest": 6300,
+          "excess": 0,
+          "witness": [
+            "HS-C001.chang_an_li"
+          ]
+        },
+        {
+          "name": "鄯善",
+          "id": "HS-C002",
+          "recorded": 6100,
+          "conditionalShortest": 6100,
+          "excess": 0,
+          "witness": [
+            "HS-C002.chang_an_li"
+          ]
+        },
+        {
+          "name": "且末",
+          "id": "HS-C003",
+          "recorded": 6820,
+          "conditionalShortest": 6820,
+          "excess": 0,
+          "witness": [
+            "HS-C003.chang_an_li"
+          ]
+        },
+        {
+          "name": "小宛",
+          "id": "HS-C004",
+          "recorded": 7210,
+          "conditionalShortest": 7210,
+          "excess": 0,
+          "witness": [
+            "HS-C004.chang_an_li"
+          ]
+        },
+        {
+          "name": "精绝",
+          "id": "HS-C005",
+          "recorded": 8820,
+          "conditionalShortest": 8820,
+          "excess": 0,
+          "witness": [
+            "HS-C005.chang_an_li"
+          ]
+        },
+        {
+          "name": "戎卢",
+          "id": "HS-C006",
+          "recorded": 8300,
+          "conditionalShortest": 8300,
+          "excess": 0,
+          "witness": [
+            "HS-C006.chang_an_li"
+          ]
+        },
+        {
+          "name": "扜弥",
+          "id": "HS-C007",
+          "recorded": 9280,
+          "conditionalShortest": 9280,
+          "excess": 0,
+          "witness": [
+            "HS-C007.chang_an_li"
+          ]
+        },
+        {
+          "name": "渠勒",
+          "id": "HS-C008",
+          "recorded": 9950,
+          "conditionalShortest": 9950,
+          "excess": 0,
+          "witness": [
+            "HS-C008.chang_an_li"
+          ]
+        },
+        {
+          "name": "于阗",
+          "id": "HS-C009",
+          "recorded": 9670,
+          "conditionalShortest": 9670,
+          "excess": 0,
+          "witness": [
+            "HS-C009.chang_an_li"
+          ]
+        },
+        {
+          "name": "皮山",
+          "id": "HS-C010",
+          "recorded": 10050,
+          "conditionalShortest": 9520,
+          "excess": 530,
+          "witness": [
+            "HS-C035.chang_an_li",
+            "HS590",
+            "HS567",
+            "HS162"
+          ]
+        },
+        {
+          "name": "乌秅",
+          "id": "HS-C011",
+          "recorded": 9950,
+          "conditionalShortest": 9950,
+          "excess": 0,
+          "witness": [
+            "HS-C011.chang_an_li"
+          ]
+        },
+        {
+          "name": "西夜",
+          "id": "HS-C012",
+          "recorded": 10250,
+          "conditionalShortest": 10250,
+          "excess": 0,
+          "witness": [
+            "HS-C012.chang_an_li"
+          ]
+        },
+        {
+          "name": "蒲犁",
+          "id": "HS-C013",
+          "recorded": 9550,
+          "conditionalShortest": 9550,
+          "excess": 0,
+          "witness": [
+            "HS-C013.chang_an_li"
+          ]
+        },
+        {
+          "name": "依耐",
+          "id": "HS-C014",
+          "recorded": 10150,
+          "conditionalShortest": 10000,
+          "excess": 150,
+          "witness": [
+            "HS-C029.chang_an_li",
+            "HS207"
+          ]
+        },
+        {
+          "name": "无雷",
+          "id": "HS-C015",
+          "recorded": 9950,
+          "conditionalShortest": 9950,
+          "excess": 0,
+          "witness": [
+            "HS-C015.chang_an_li"
+          ]
+        },
+        {
+          "name": "难兜",
+          "id": "HS-C016",
+          "recorded": 10150,
+          "conditionalShortest": 10150,
+          "excess": 0,
+          "witness": [
+            "HS-C016.chang_an_li"
+          ]
+        },
+        {
+          "name": "罽宾",
+          "id": "HS-C017",
+          "recorded": 12200,
+          "conditionalShortest": 10480,
+          "excess": 1720,
+          "witness": [
+            "HS-C016.chang_an_li",
+            "HS218"
+          ]
+        },
+        {
+          "name": "乌弋山离",
+          "id": "HS-C018",
+          "recorded": 12200,
+          "conditionalShortest": 12200,
+          "excess": 0,
+          "witness": [
+            "HS-C018.chang_an_li"
+          ]
+        },
+        {
+          "name": "安息",
+          "id": "HS-C020",
+          "recorded": 11600,
+          "conditionalShortest": 11600,
+          "excess": 0,
+          "witness": [
+            "HS-C020.chang_an_li"
+          ]
+        },
+        {
+          "name": "大月氏",
+          "id": "HS-C021",
+          "recorded": 11600,
+          "conditionalShortest": 11580,
+          "excess": 20,
+          "witness": [
+            "HS-C027.chang_an_li",
+            "HS426",
+            "HS380"
+          ]
+        },
+        {
+          "name": "康居",
+          "id": "HS-C022",
+          "recorded": 12300,
+          "conditionalShortest": 12300,
+          "excess": 0,
+          "witness": [
+            "HS-C022.chang_an_li"
+          ]
+        },
+        {
+          "name": "大宛",
+          "id": "HS-C024",
+          "recorded": 12550,
+          "conditionalShortest": 10890,
+          "excess": 1660,
+          "witness": [
+            "HS-C027.chang_an_li",
+            "HS426"
+          ]
+        },
+        {
+          "name": "桃槐",
+          "id": "HS-C025",
+          "recorded": 11080,
+          "conditionalShortest": 11080,
+          "excess": 0,
+          "witness": [
+            "HS-C025.chang_an_li"
+          ]
+        },
+        {
+          "name": "休循",
+          "id": "HS-C026",
+          "recorded": 10210,
+          "conditionalShortest": 10210,
+          "excess": 0,
+          "witness": [
+            "HS-C026.chang_an_li"
+          ]
+        },
+        {
+          "name": "捐毒",
+          "id": "HS-C027",
+          "recorded": 9860,
+          "conditionalShortest": 9860,
+          "excess": 0,
+          "witness": [
+            "HS-C027.chang_an_li"
+          ]
+        },
+        {
+          "name": "莎车",
+          "id": "HS-C028",
+          "recorded": 9950,
+          "conditionalShortest": 9900,
+          "excess": 50,
+          "witness": [
+            "HS-C035.chang_an_li",
+            "HS590",
+            "HS567",
+            "HS162",
+            "HS164"
+          ]
+        },
+        {
+          "name": "疏勒",
+          "id": "HS-C029",
+          "recorded": 9350,
+          "conditionalShortest": 9350,
+          "excess": 0,
+          "witness": [
+            "HS-C029.chang_an_li"
+          ]
+        },
+        {
+          "name": "尉头",
+          "id": "HS-C030",
+          "recorded": 8650,
+          "conditionalShortest": 8640,
+          "excess": 10,
+          "witness": [
+            "HS-C035.chang_an_li",
+            "HS590",
+            "HS567",
+            "HS572",
+            "HS569"
+          ]
+        },
+        {
+          "name": "乌孙",
+          "id": "HS-C031",
+          "recorded": 8900,
+          "conditionalShortest": 8900,
+          "excess": 0,
+          "witness": [
+            "HS-C031.chang_an_li"
+          ]
+        },
+        {
+          "name": "姑墨",
+          "id": "HS-C032",
+          "recorded": 8150,
+          "conditionalShortest": 8070,
+          "excess": 80,
+          "witness": [
+            "HS-C035.chang_an_li",
+            "HS590",
+            "HS567"
+          ]
+        },
+        {
+          "name": "温宿",
+          "id": "HS-C033",
+          "recorded": 8350,
+          "conditionalShortest": 8340,
+          "excess": 10,
+          "witness": [
+            "HS-C035.chang_an_li",
+            "HS590",
+            "HS567",
+            "HS572"
+          ]
+        },
+        {
+          "name": "龟兹",
+          "id": "HS-C034",
+          "recorded": 7480,
+          "conditionalShortest": 7400,
+          "excess": 80,
+          "witness": [
+            "HS-C035.chang_an_li",
+            "HS590"
+          ]
+        },
+        {
+          "name": "尉犁",
+          "id": "HS-C035",
+          "recorded": 6750,
+          "conditionalShortest": 6750,
+          "excess": 0,
+          "witness": [
+            "HS-C035.chang_an_li"
+          ]
+        },
+        {
+          "name": "危须",
+          "id": "HS-C036",
+          "recorded": 7290,
+          "conditionalShortest": 6950,
+          "excess": 340,
+          "witness": [
+            "HS-C035.chang_an_li",
+            "HS646",
+            "HS644"
+          ]
+        },
+        {
+          "name": "焉耆",
+          "id": "HS-C037",
+          "recorded": 7300,
+          "conditionalShortest": 6850,
+          "excess": 450,
+          "witness": [
+            "HS-C035.chang_an_li",
+            "HS646"
+          ]
+        },
+        {
+          "name": "乌贪訾离",
+          "id": "HS-C038",
+          "recorded": 10330,
+          "conditionalShortest": 10330,
+          "excess": 0,
+          "witness": [
+            "HS-C038.chang_an_li"
+          ]
+        },
+        {
+          "name": "卑陆",
+          "id": "HS-C039",
+          "recorded": 8680,
+          "conditionalShortest": 8680,
+          "excess": 0,
+          "witness": [
+            "HS-C039.chang_an_li"
+          ]
+        },
+        {
+          "name": "卑陆后国",
+          "id": "HS-C040",
+          "recorded": 8710,
+          "conditionalShortest": 8710,
+          "excess": 0,
+          "witness": [
+            "HS-C040.chang_an_li"
+          ]
+        },
+        {
+          "name": "郁立师",
+          "id": "HS-C041",
+          "recorded": 8830,
+          "conditionalShortest": 8830,
+          "excess": 0,
+          "witness": [
+            "HS-C041.chang_an_li"
+          ]
+        },
+        {
+          "name": "单桓",
+          "id": "HS-C042",
+          "recorded": 8870,
+          "conditionalShortest": 8870,
+          "excess": 0,
+          "witness": [
+            "HS-C042.chang_an_li"
+          ]
+        },
+        {
+          "name": "蒲类",
+          "id": "HS-C043",
+          "recorded": 8360,
+          "conditionalShortest": 8360,
+          "excess": 0,
+          "witness": [
+            "HS-C043.chang_an_li"
+          ]
+        },
+        {
+          "name": "蒲类后国",
+          "id": "HS-C044",
+          "recorded": 8630,
+          "conditionalShortest": 8630,
+          "excess": 0,
+          "witness": [
+            "HS-C044.chang_an_li"
+          ]
+        },
+        {
+          "name": "西且弥",
+          "id": "HS-C045",
+          "recorded": 8670,
+          "conditionalShortest": 8670,
+          "excess": 0,
+          "witness": [
+            "HS-C045.chang_an_li"
+          ]
+        },
+        {
+          "name": "东且弥",
+          "id": "HS-C046",
+          "recorded": 8250,
+          "conditionalShortest": 8250,
+          "excess": 0,
+          "witness": [
+            "HS-C046.chang_an_li"
+          ]
+        },
+        {
+          "name": "劫国",
+          "id": "HS-C047",
+          "recorded": 8570,
+          "conditionalShortest": 8570,
+          "excess": 0,
+          "witness": [
+            "HS-C047.chang_an_li"
+          ]
+        },
+        {
+          "name": "狐胡",
+          "id": "HS-C048",
+          "recorded": 8200,
+          "conditionalShortest": 7620,
+          "excess": 580,
+          "witness": [
+            "HS-C035.chang_an_li",
+            "HS646",
+            "HS708"
+          ]
+        },
+        {
+          "name": "山国",
+          "id": "HS-C049",
+          "recorded": 7170,
+          "conditionalShortest": 6990,
+          "excess": 180,
+          "witness": [
+            "HS-C035.chang_an_li",
+            "HS713"
+          ]
+        },
+        {
+          "name": "车师前国",
+          "id": "HS-C050",
+          "recorded": 8150,
+          "conditionalShortest": 7685,
+          "excess": 465,
+          "witness": [
+            "HS-C035.chang_an_li",
+            "HS646",
+            "HS726"
+          ]
+        },
+        {
+          "name": "车师后国",
+          "id": "HS-C051",
+          "recorded": 8950,
+          "conditionalShortest": 8950,
+          "excess": 0,
+          "witness": [
+            "HS-C051.chang_an_li"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "protectorate_li",
+      "anchor": "ANCHOR:protectorate_li",
+      "roadCount": 36,
+      "anchorCount": 39,
+      "conflictingAnchorRecords": 14,
+      "records": [
+        {
+          "name": "鄯善",
+          "id": "HS-C002",
+          "recorded": 1785,
+          "conditionalShortest": 1785,
+          "excess": 0,
+          "witness": [
+            "HS-C002.protectorate_li"
+          ]
+        },
+        {
+          "name": "且末",
+          "id": "HS-C003",
+          "recorded": 2258,
+          "conditionalShortest": 2258,
+          "excess": 0,
+          "witness": [
+            "HS-C003.protectorate_li"
+          ]
+        },
+        {
+          "name": "小宛",
+          "id": "HS-C004",
+          "recorded": 2558,
+          "conditionalShortest": 2558,
+          "excess": 0,
+          "witness": [
+            "HS-C004.protectorate_li"
+          ]
+        },
+        {
+          "name": "精绝",
+          "id": "HS-C005",
+          "recorded": 2723,
+          "conditionalShortest": 2723,
+          "excess": 0,
+          "witness": [
+            "HS-C005.protectorate_li"
+          ]
+        },
+        {
+          "name": "戎卢",
+          "id": "HS-C006",
+          "recorded": 2858,
+          "conditionalShortest": 2858,
+          "excess": 0,
+          "witness": [
+            "HS-C006.protectorate_li"
+          ]
+        },
+        {
+          "name": "扜弥",
+          "id": "HS-C007",
+          "recorded": 3553,
+          "conditionalShortest": 3183,
+          "excess": 370,
+          "witness": [
+            "HS-C005.protectorate_li",
+            "HS125"
+          ]
+        },
+        {
+          "name": "渠勒",
+          "id": "HS-C008",
+          "recorded": 3852,
+          "conditionalShortest": 3852,
+          "excess": 0,
+          "witness": [
+            "HS-C008.protectorate_li"
+          ]
+        },
+        {
+          "name": "于阗",
+          "id": "HS-C009",
+          "recorded": 3947,
+          "conditionalShortest": 2850,
+          "excess": 1097,
+          "witness": [
+            "HS-C034.protectorate_li",
+            "HS567",
+            "HS162",
+            "HS143"
+          ]
+        },
+        {
+          "name": "皮山",
+          "id": "HS-C010",
+          "recorded": 4292,
+          "conditionalShortest": 2470,
+          "excess": 1822,
+          "witness": [
+            "HS-C034.protectorate_li",
+            "HS567",
+            "HS162"
+          ]
+        },
+        {
+          "name": "乌秅",
+          "id": "HS-C011",
+          "recorded": 4892,
+          "conditionalShortest": 3810,
+          "excess": 1082,
+          "witness": [
+            "HS-C034.protectorate_li",
+            "HS567",
+            "HS162",
+            "HS160"
+          ]
+        },
+        {
+          "name": "西夜",
+          "id": "HS-C012",
+          "recorded": 5046,
+          "conditionalShortest": 5046,
+          "excess": 0,
+          "witness": [
+            "HS-C012.protectorate_li"
+          ]
+        },
+        {
+          "name": "蒲犁",
+          "id": "HS-C013",
+          "recorded": 5396,
+          "conditionalShortest": 2760,
+          "excess": 2636,
+          "witness": [
+            "HS-C029.protectorate_li",
+            "HS186"
+          ]
+        },
+        {
+          "name": "依耐",
+          "id": "HS-C014",
+          "recorded": 2730,
+          "conditionalShortest": 2730,
+          "excess": 0,
+          "witness": [
+            "HS-C014.protectorate_li"
+          ]
+        },
+        {
+          "name": "无雷",
+          "id": "HS-C015",
+          "recorded": 2465,
+          "conditionalShortest": 2465,
+          "excess": 0,
+          "witness": [
+            "HS-C015.protectorate_li"
+          ]
+        },
+        {
+          "name": "难兜",
+          "id": "HS-C016",
+          "recorded": 2850,
+          "conditionalShortest": 2805,
+          "excess": 45,
+          "witness": [
+            "HS-C015.protectorate_li",
+            "HS217"
+          ]
+        },
+        {
+          "name": "罽宾",
+          "id": "HS-C017",
+          "recorded": 6840,
+          "conditionalShortest": 3135,
+          "excess": 3705,
+          "witness": [
+            "HS-C015.protectorate_li",
+            "HS217",
+            "HS218"
+          ]
+        },
+        {
+          "name": "大月氏",
+          "id": "HS-C021",
+          "recorded": 4740,
+          "conditionalShortest": 4445,
+          "excess": 295,
+          "witness": [
+            "HS-C030.protectorate_li",
+            "HS456",
+            "HS426",
+            "HS380"
+          ]
+        },
+        {
+          "name": "康居",
+          "id": "HS-C022",
+          "recorded": 5550,
+          "conditionalShortest": 5550,
+          "excess": 0,
+          "witness": [
+            "HS-C022.protectorate_li"
+          ]
+        },
+        {
+          "name": "大宛",
+          "id": "HS-C024",
+          "recorded": 4031,
+          "conditionalShortest": 3755,
+          "excess": 276,
+          "witness": [
+            "HS-C030.protectorate_li",
+            "HS456",
+            "HS426"
+          ]
+        },
+        {
+          "name": "休循",
+          "id": "HS-C026",
+          "recorded": 3121,
+          "conditionalShortest": 3121,
+          "excess": 0,
+          "witness": [
+            "HS-C026.protectorate_li"
+          ]
+        },
+        {
+          "name": "捐毒",
+          "id": "HS-C027",
+          "recorded": 2861,
+          "conditionalShortest": 2725,
+          "excess": 136,
+          "witness": [
+            "HS-C030.protectorate_li",
+            "HS456"
+          ]
+        },
+        {
+          "name": "莎车",
+          "id": "HS-C028",
+          "recorded": 4746,
+          "conditionalShortest": 2770,
+          "excess": 1976,
+          "witness": [
+            "HS-C029.protectorate_li",
+            "HS435/HS448"
+          ]
+        },
+        {
+          "name": "疏勒",
+          "id": "HS-C029",
+          "recorded": 2210,
+          "conditionalShortest": 2210,
+          "excess": 0,
+          "witness": [
+            "HS-C029.protectorate_li"
+          ]
+        },
+        {
+          "name": "尉头",
+          "id": "HS-C030",
+          "recorded": 1411,
+          "conditionalShortest": 1411,
+          "excess": 0,
+          "witness": [
+            "HS-C030.protectorate_li"
+          ]
+        },
+        {
+          "name": "乌孙",
+          "id": "HS-C031",
+          "recorded": 1721,
+          "conditionalShortest": 1721,
+          "excess": 0,
+          "witness": [
+            "HS-C031.protectorate_li"
+          ]
+        },
+        {
+          "name": "姑墨",
+          "id": "HS-C032",
+          "recorded": 2021,
+          "conditionalShortest": 1020,
+          "excess": 1001,
+          "witness": [
+            "HS-C034.protectorate_li",
+            "HS567"
+          ]
+        },
+        {
+          "name": "温宿",
+          "id": "HS-C033",
+          "recorded": 2380,
+          "conditionalShortest": 1290,
+          "excess": 1090,
+          "witness": [
+            "HS-C034.protectorate_li",
+            "HS567",
+            "HS572"
+          ]
+        },
+        {
+          "name": "龟兹",
+          "id": "HS-C034",
+          "recorded": 350,
+          "conditionalShortest": 350,
+          "excess": 0,
+          "witness": [
+            "HS-C034.protectorate_li"
+          ]
+        },
+        {
+          "name": "尉犁",
+          "id": "HS-C035",
+          "recorded": 300,
+          "conditionalShortest": 300,
+          "excess": 0,
+          "witness": [
+            "HS-C035.protectorate_li"
+          ]
+        },
+        {
+          "name": "危须",
+          "id": "HS-C036",
+          "recorded": 500,
+          "conditionalShortest": 500,
+          "excess": 0,
+          "witness": [
+            "HS-C036.protectorate_li"
+          ]
+        },
+        {
+          "name": "焉耆",
+          "id": "HS-C037",
+          "recorded": 400,
+          "conditionalShortest": 400,
+          "excess": 0,
+          "witness": [
+            "HS-C037.protectorate_li"
+          ]
+        },
+        {
+          "name": "卑陆",
+          "id": "HS-C039",
+          "recorded": 1287,
+          "conditionalShortest": 1287,
+          "excess": 0,
+          "witness": [
+            "HS-C039.protectorate_li"
+          ]
+        },
+        {
+          "name": "蒲类",
+          "id": "HS-C043",
+          "recorded": 1387,
+          "conditionalShortest": 1387,
+          "excess": 0,
+          "witness": [
+            "HS-C043.protectorate_li"
+          ]
+        },
+        {
+          "name": "西且弥",
+          "id": "HS-C045",
+          "recorded": 1487,
+          "conditionalShortest": 1487,
+          "excess": 0,
+          "witness": [
+            "HS-C045.protectorate_li"
+          ]
+        },
+        {
+          "name": "东且弥",
+          "id": "HS-C046",
+          "recorded": 1587,
+          "conditionalShortest": 1587,
+          "excess": 0,
+          "witness": [
+            "HS-C046.protectorate_li"
+          ]
+        },
+        {
+          "name": "劫国",
+          "id": "HS-C047",
+          "recorded": 1487,
+          "conditionalShortest": 1487,
+          "excess": 0,
+          "witness": [
+            "HS-C047.protectorate_li"
+          ]
+        },
+        {
+          "name": "狐胡",
+          "id": "HS-C048",
+          "recorded": 1147,
+          "conditionalShortest": 1147,
+          "excess": 0,
+          "witness": [
+            "HS-C048.protectorate_li"
+          ]
+        },
+        {
+          "name": "车师前国",
+          "id": "HS-C050",
+          "recorded": 1807,
+          "conditionalShortest": 1235,
+          "excess": 572,
+          "witness": [
+            "HS-C037.protectorate_li",
+            "HS726"
+          ]
+        },
+        {
+          "name": "车师后国",
+          "id": "HS-C051",
+          "recorded": 1237,
+          "conditionalShortest": 1237,
+          "excess": 0,
+          "witness": [
+            "HS-C051.protectorate_li"
+          ]
+        }
+      ]
+    }
+  ],
+  "seatCandidate": {
+    "id": "HS412",
+    "a": "休循",
+    "b": "捐毒",
+    "endpoint": "捐毒衍敦谷",
+    "quote": "至捐毒衍敦谷二百六十里",
+    "assumption": "王治衍敦谷与道路终点同一；另端国名视作王治",
+    "length": 260,
+    "capitalDifference": 350,
+    "protectorateDifference": 260
+  }
+}
