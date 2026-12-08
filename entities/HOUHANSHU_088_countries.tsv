@@ -1,3 +1,6 @@
 entity_id	name	seat	houses	population	eligible_soldiers	luoyang_li	changshi_li	changshi_seat	west_han_candidate	source	local_line	status
 HHS-C001	拘弥	宁弥城	2173	7251	1760	12800	4900	柳中	HS-C007	HOUHANSHU_088_countries_excerpt_02	1	强关联候选；统计日期不明
 HHS-C002	于阗	西城	32000	83000	30000余	11700	5300	柳中（承上候选）	HS-C009	HOUHANSHU_088_countries_excerpt_02	3	名称及王治连续；政治范围和统计日期未定
+HHS-C003	西夜		2500	万余	3000	14400			HS-C012（名称候选）	HOUHANSHU_088_countries_excerpt_03	1	别名漂沙；汉书西夜档案可能对应子合
+HHS-C004	子合	呼鞬谷	350	4000	1000				HS-C012（档案候选）	HOUHANSHU_088_countries_excerpt_03	2	疏勒1000里；呼犍/呼鞬异文
+HHS-C005	德若		百余	670	350	12150	3530	柳中（承前候选）	HS-C014（依耐候选）	HOUHANSHU_088_countries_excerpt_03	3	长史在东；依耐同人口、胜兵及子合关系，未合并

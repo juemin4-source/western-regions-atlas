@@ -102,3 +102,17 @@ HHS100	HOUHANSHU_088_countries_excerpt_02	5	安国	继建为王	于阗	152	正�
 HHS101	HOUHANSHU_088_countries_excerpt_02	5	桓帝	拒绝马达出兵请求	于阗	152后	正文叙述	新增	政策提案未实施	馬達聞之，欲將諸郡兵出塞擊于窴，桓帝不聽
 HHS102	HOUHANSHU_088_countries_excerpt_02	6	于阗	经皮山至	西夜、子合、德若	档案年代待考	正文叙述	新增/部分连续	列举路线，不证明三个国按固定顺序串联	自于窴經皮山，至西夜、子合、德若焉。
 HHS103	HOUHANSHU_088_Lixian_countries_excerpt_02	1	李贤引续汉书	宁弥国王本名拘弥	名称关系	唐注引前书	李贤注	后代注释	引文不证明国名一定源于王名	寧彌國王本名拘彌
+HHS104	HOUHANSHU_088_countries_excerpt_03	1	西夜	一名	漂沙	具体档案年代待考	正文叙述	新增	档案年代待考；现代坐标未定	一名漂沙
+HHS105	HOUHANSHU_088_countries_excerpt_03	1	西夜	距14400里	洛阳	具体档案年代待考	正文叙述	新增	档案年代待考；现代坐标未定	去洛陽萬四千四百里
+HHS106	HOUHANSHU_088_countries_excerpt_03	1	西夜	2500户万余口3000胜兵	人口	具体档案年代待考	正文叙述	变化	档案年代待考；现代坐标未定	戶二千五百，口萬餘，勝兵三千人
+HHS107	HOUHANSHU_088_countries_excerpt_03	1	西夜	生白草、有毒	植物	具体档案年代待考	正文叙述	新增	不确定植物种属；不与其他白草记载合并	地生白草，有毒
+HHS108	HOUHANSHU_088_countries_excerpt_03	1	范晔	认为汉书混同	西夜、子合	具体档案年代待考	作者判断	冲突/作者纠正	不能独立证明西汉时期已分立	《漢書》中誤云西夜、子合是一國
+HHS109	HOUHANSHU_088_countries_excerpt_03	1	西夜、子合	各自有王	政治结构	具体档案年代待考	正文叙述	变化/纠正	档案年代待考；现代坐标未定	今各自有王
+HHS110	HOUHANSHU_088_countries_excerpt_03	2	子合	居	呼鞬谷	具体档案年代待考	正文叙述	重复/连续候选	汉书作呼犍谷；不静默统一字形	居呼鞬谷
+HHS111	HOUHANSHU_088_countries_excerpt_03	2	子合	距1000里	疏勒	具体档案年代待考	正文叙述	新增	档案年代待考；现代坐标未定	去疏勒千里
+HHS112	HOUHANSHU_088_countries_excerpt_03	2	子合	350户4000口1000胜兵	人口	具体档案年代待考	正文叙述	重复/归属差异	与汉书西夜档案一致；可能承袭旧档	領戶三百五十，口四千，勝兵千人
+HHS113	HOUHANSHU_088_countries_excerpt_03	3	德若	百余户670口350胜兵	人口	具体档案年代待考	正文叙述	重复候选	与依耐125户670口350胜兵高度相似，未合并	領戶百餘，口六百七十，勝兵三百五十人
+HHS114	HOUHANSHU_088_countries_excerpt_03	3	德若	东去3530里	长史居	具体档案年代待考	正文叙述	新增	档案年代待考；现代坐标未定	東去長史居三千五百三十里
+HHS115	HOUHANSHU_088_countries_excerpt_03	3	德若	距12150里	洛阳	具体档案年代待考	正文叙述	新增	档案年代待考；现代坐标未定	去洛陽萬二千一百五十里
+HHS116	HOUHANSHU_088_countries_excerpt_03	3	德若	相接	子合	具体档案年代待考	正文叙述	重复候选	未明方向；依耐条南接子合	與子合相接
+HHS117	HOUHANSHU_088_countries_excerpt_03	3	德若	同俗	子合	具体档案年代待考	正文叙述	重复候选	档案年代待考；现代坐标未定	其俗皆同
