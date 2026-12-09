@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f0e8">
+<title>《魏略·西戎传》关系地图 · Atlas V0.5</title>
+<style>
+:root{
+ --paper:#f2f0e8;--surface:#fbfaf5;--surface2:#f6f4ed;--ink:#293a32;--muted:#718077;
+ --line:#ddd9ce;--line2:#c9d0c3;--green:#58735f;--green-bg:#e9efe7;
+ --blue:#557f91;--blue-bg:#eaf1f3;--rust:#a66d4b;--rust-bg:#f4ece3;
+ --violet:#7a7191;--violet-bg:#efedf4;--red:#a95f4c;--red-bg:#f6ebe7;
+ --shadow:0 8px 26px rgba(42,55,45,.055)
+}
+*{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Inter,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(180deg,#f8f6ef 0,var(--paper) 420px);min-width:320px}
+button,input{font:inherit}
+button{color:inherit}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+.app{max-width:1500px;margin:0 auto;padding:28px clamp(14px,2.5vw,38px) 44px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:4px 2px 22px;border-bottom:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:.19em;text-transform:uppercase;font-weight:750;color:#7e897d}
+h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(27px,3vw,39px);font-weight:650;letter-spacing:.025em;margin:8px 0 7px;color:#2d4036}
+.subtitle{font-size:13px;color:#718077;letter-spacing:.025em}
+.header-note{max-width:290px;text-align:right;font-size:12px;line-height:1.8;color:#788278}
+.toolbar{display:flex;align-items:center;gap:10px;padding:16px 0 13px}
+.search-wrap{position:relative;flex:1;max-width:520px}
+.search-wrap:before{content:"⌕";position:absolute;left:13px;top:5px;font-size:23px;color:#7f8b80;pointer-events:none}
+#search{width:100%;padding:11px 14px 11px 38px;border:1px solid #d7d5c9;border-radius:9px;background:var(--surface);outline:none;font-size:13px;color:var(--ink)}
+#search:focus{border-color:#8ca18d;box-shadow:0 0 0 3px #8ca18d20}
+.search-results{display:none;position:absolute;z-index:20;top:calc(100% + 6px);left:0;right:0;background:#fffef9;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #293a3218;padding:6px;max-height:360px;overflow:auto}
+.search-results.show{display:block}
+.search-result{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:9px 10px;border:0;border-radius:7px;background:transparent;cursor:pointer}
+.search-result:hover{background:#eff2e9}
+.search-result strong{font-size:13px;font-weight:650}
+.search-result small{font-size:10px;color:#899187}
+.search-empty{padding:12px;font-size:12px;color:var(--muted)}
+.toolbar-actions{margin-left:auto;display:flex;gap:7px}
+.toolbtn{padding:9px 12px;border:1px solid #d8d5c9;border-radius:8px;background:#faf9f3;color:#526157;font-size:12px;cursor:pointer}
+.toolbtn:hover{background:#edf0e8;border-color:#aab8a8}
+.toolbtn.primary{background:#3d5747;color:#fffdf6;border-color:#3d5747}
+.tabs{display:flex;gap:6px;overflow:auto;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.tab{flex:0 0 auto;border:1px solid transparent;border-radius:8px;background:transparent;padding:10px 15px;color:#68766b;font-size:12px;cursor:pointer;white-space:nowrap}
+.tab:hover{background:#e9ede5}
+.tab.active{background:#e6ece3;border-color:#d2ddce;color:#354d3e;font-weight:700}
+.tab .num{font-size:10px;color:#8c988a;margin-right:7px;letter-spacing:.06em}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start;padding-top:18px}
+main{min-width:0}
+.view{display:none;animation:fade .18s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.view-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:2px 2px 16px}
+.view-head h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:23px;font-weight:650;margin:0 0 5px}
+.view-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.context-pill{flex:0 0 auto;border:1px solid #d9d8ca;background:#f8f6ee;border-radius:30px;padding:7px 11px;font-size:11px;color:#68776c}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 17px;margin-bottom:13px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.card-head h3{font-size:14px;font-weight:700;margin:0;color:#405247}
+.card-head p{font-size:11px;color:#899187;margin:4px 0 0}
+.eyebrow{font-size:10px;letter-spacing:.12em;color:#849083;font-weight:750}
+.route-card{padding:14px 16px 12px}
+.route-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.route-title{display:flex;align-items:center;gap:9px}
+.route-title strong{font-size:15px}
+.route-title span{font-size:11px;color:#829083}
+.route-kind{font-size:10px;border-radius:20px;padding:4px 8px;background:var(--rust-bg);color:#8c6045}
+.route-kind.new{background:var(--blue-bg);color:#547e8c}
+.route-flow-wrap{overflow-x:auto;padding:2px 0 7px;scrollbar-color:#c8cec1 transparent;scrollbar-width:thin}
+.route-axis{display:flex;justify-content:space-between;font-size:10px;color:#899286;padding:0 3px 7px}
+.route-flow{display:flex;align-items:center;min-width:max-content;gap:0}
+.route-node{flex:0 0 98px;min-height:48px;border:1px solid #bdc8b8;border-radius:8px;background:#fffef9;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 8px;font-size:12px;font-weight:650;line-height:1.4;cursor:pointer;transition:.15s}
+.route-node:hover,.route-node.selected{background:#eaf0e7;border-color:#66836b;box-shadow:0 0 0 2px #66836b20}
+.route-node.long{flex-basis:116px}
+.route-arrow{flex:0 0 27px;text-align:center;color:var(--rust);font-size:21px;line-height:1}
+.route-arrow.blue{color:var(--blue)}
+.route-note{margin-top:8px;padding-top:9px;border-top:1px solid #ece9df;font-size:11px;line-height:1.65;color:#788378}
+.subhead{display:flex;align-items:baseline;gap:10px;margin:22px 2px 11px}
+.subhead h3{font-size:15px;margin:0}
+.subhead span{font-size:11px;color:#8b9489}
+.affiliation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.aff-card{background:#f9f8f2;border:1px solid #dddcd0;border-radius:10px;padding:12px 13px;min-width:0}
+.aff-parent{font-size:13px;font-weight:700;color:#455b4a;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.country-chip{display:inline-block;padding:4px 7px;border:1px solid #e0dfd4;border-radius:6px;background:#fffef9;font-size:11px;color:#66746a}
+.source-caption{font-size:10px;color:#92988d;margin-top:8px}
+.ref-card{display:flex;align-items:center;justify-content:center;gap:16px;background:var(--green-bg);border:1px solid #d2ddce;border-radius:12px;padding:13px;margin-bottom:13px}
+.ref-card strong{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px}
+.ref-card span{font-size:11px;color:#6c7b6e}
+.direction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.direction-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px}
+.direction-label{font-size:10px;letter-spacing:.1em;color:#8b9589;margin-bottom:8px}
+.direction-card h4{font-size:14px;margin:0 0 8px}
+.direction-card p{font-size:11px;line-height:1.65;color:#6f7b70;margin:5px 0}
+.direction-card button,.inline-node{border:0;background:transparent;padding:0;font-weight:700;color:#405e48;cursor:pointer}
+.direction-card button:hover,.inline-node:hover{text-decoration:underline}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.relation-card{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:14px}
+.relation-card h4{font-size:13px;margin:0 0 8px}
+.relation-card p{font-size:12px;line-height:1.75;color:#68766c;margin:0}
+.relation-card .chips{margin-top:9px}
+.fact-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.fact{background:#f4f2ea;border-radius:8px;padding:9px 10px}
+.fact b{display:block;font-size:13px;color:#455a4b;margin-bottom:4px}
+.fact span{font-size:10px;line-height:1.5;color:#798378}
+.quote-card{background:#f4f2e9;border-left:3px solid #a7b39c;border-radius:0 9px 9px 0;padding:12px 14px;margin-top:10px}
+.quote-card p{font-family:"Noto Serif SC","Songti SC",serif;font-size:13px;line-height:1.8;color:#445248;margin:0}
+.quote-card small{display:block;font-family:inherit;font-size:10px;color:#8a9387;margin-top:6px}
+.warning-card{background:var(--red-bg);border:1px solid #ead2ca;border-radius:10px;padding:13px 14px}
+.warning-card h4{margin:0 0 7px;color:#925b4c;font-size:13px}
+.warning-card p{font-size:12px;line-height:1.75;color:#785d55;margin:0}
+.info-card{background:var(--blue-bg);border:1px solid #d2e0e3;border-radius:10px;padding:13px 14px}
+.info-card h4{margin:0 0 7px;color:#4f7885;font-size:13px}
+.info-card p{font-size:12px;line-height:1.75;color:#61777c;margin:0}
+.transport-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.transport-card{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0}
+.transport-card h3{font-size:14px;margin:0 0 5px}
+.transport-card .desc{font-size:11px;color:#839084;margin:0 0 12px;line-height:1.6}
+.flowline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:9px 0}
+.flow-chip{display:inline-flex;align-items:center;border:1px solid #cbd3c7;background:#fffef9;border-radius:7px;padding:7px 9px;font-size:11px;font-weight:650;line-height:1.4}
+.flow-arrow{font-size:16px;color:var(--blue);padding:0 1px}
+.flow-arrow.warm{color:var(--rust)}
+.time-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.time-chip{font-size:10px;border-radius:20px;padding:5px 8px;background:var(--blue-bg);color:#567d89}
+.branch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.branch-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}
+.branch-card button{display:block;border:0;background:transparent;padding:0;text-align:left;font-size:14px;font-weight:750;color:#405b48;cursor:pointer}
+.branch-card button:hover{text-decoration:underline}
+.branch-card p{font-size:11px;line-height:1.7;color:#6e7b70;margin:7px 0 0}
+.branch-tag{display:inline-block;font-size:9px;letter-spacing:.04em;border-radius:20px;padding:3px 6px;background:#edf0e8;color:#788674;margin-top:8px}
+.south-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:11px 12px;background:#f6f4ed;border:1px solid #e2dfd4;border-radius:9px}
+.south-row .flow-chip{background:#fffef9}
+.south-row .label{font-size:11px;color:#829084;margin-right:4px}
+.chain-wrap{overflow-x:auto;padding:6px 0 12px}
+.chain{display:flex;align-items:center;min-width:max-content;gap:0}
+.chain .route-node{flex-basis:112px;min-height:54px}
+.chain .route-node.wide{flex-basis:170px}
+.chain .route-arrow{color:#8b9688;font-size:20px;flex-basis:28px}
+.limit-quote{background:var(--rust-bg);border:1px solid #e7d8c7;border-radius:10px;padding:15px 16px;margin-top:13px}
+.limit-quote strong{display:block;color:#8b6449;font-size:11px;letter-spacing:.08em;margin-bottom:7px}
+.limit-quote p{font-family:"Noto Serif SC","Songti SC",serif;font-size:15px;line-height:1.75;margin:0;color:#5f5042}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;padding:12px 14px;background:#f7f5ee;border:1px solid var(--line);border-radius:9px}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:10px;color:#778277}
+.legend-dot{width:9px;height:9px;border-radius:50%;background:var(--rust)}
+.legend-dot.blue{background:var(--blue)}.legend-dot.green{background:var(--green)}.legend-dot.gray{background:#8a9186}.legend-dot.red{background:var(--red)}
+.inspector{position:sticky;top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.inspector-head{padding:16px 17px 13px;background:#e9eee6;border-bottom:1px solid #d8e0d4}
+.inspector-head .eyebrow{font-size:9px;letter-spacing:.15em;color:#758675;font-weight:750}
+.inspector-head h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:21px;margin:7px 0 4px}
+.inspector-head p{font-size:11px;color:#738074;margin:0;line-height:1.6}
+.inspector-body{padding:15px 17px 18px}
+.meta-label{font-size:9px;letter-spacing:.12em;color:#899388;font-weight:750;margin:15px 0 6px}
+.meta-label:first-child{margin-top:0}
+.detail-text{font-size:12px;line-height:1.8;color:#46564b}
+.detail-quote{background:#f2f0e8;border-left:3px solid #aab79f;border-radius:0 7px 7px 0;padding:10px 11px;font-family:"Noto Serif SC","Songti SC",serif;font-size:12px;line-height:1.8;color:#46554a}
+.detail-caution{background:#f6efe5;border:1px solid #eadcc9;border-radius:8px;padding:9px 10px;font-size:11px;line-height:1.75;color:#765f4d}
+.source-link{display:inline-flex;margin-top:11px;font-size:11px;font-weight:700}
+.hint{font-size:12px;line-height:1.8;color:#718075}
+.hint-stat{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}
+.hint-stat div{background:#f2f0e8;border-radius:8px;padding:9px}
+.hint-stat b{display:block;font-size:16px;color:#415849}
+.hint-stat span{font-size:9px;color:#899186}
+.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 2px 0;border-top:1px solid var(--line);font-size:10px;color:#8a9388}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:1100px){.workspace{grid-template-columns:minmax(0,1fr) 285px}.affiliation-grid,.branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.direction-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.inspector{position:relative;top:auto}.header-note{max-width:230px}.two-col{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.app{padding:17px 11px 30px}header{align-items:flex-start;flex-direction:column;gap:10px}.header-note{text-align:left;max-width:none}.toolbar{align-items:stretch}.toolbar-actions{margin-left:0}.toolbar-actions .toolbtn{flex:1}.view-head{align-items:flex-start;flex-direction:column}.context-pill{align-self:flex-start}.affiliation-grid,.branch-grid,.direction-grid,.transport-grid,.two-col{grid-template-columns:1fr}.fact-list{grid-template-columns:1fr}.tab{padding:9px 11px}.route-node{flex-basis:90px}.route-node.long{flex-basis:108px}}
+@media print{body{background:white}.app{max-width:none;padding:0 8px}.toolbar,.tabs,.inspector,.footer{display:none!important}.workspace{display:block;padding:0}.view{display:none!important}.view.active{display:block!important}.card,.route-card{box-shadow:none;break-inside:avoid}.route-flow-wrap,.chain-wrap{overflow:visible}.route-flow,.chain{min-width:0;flex-wrap:wrap}.route-node{flex-basis:auto;min-width:72px}.route-arrow{flex-basis:18px}.affiliation-grid,.branch-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div>
+  <div class="kicker">Western Regions Atlas · Textual Geography</div>
+  <h1>《魏略·西戎传》关系地图</h1>
+  <div class="subtitle">把道路、政治关系、交通记载与传闻拆开阅读；每个节点都能回到原文。</div>
+ </div>
+ <div class="header-note">专题关系图 · 非比例地图<br>不预设现代坐标，不把同俗等同臣属<br>不替原文消除矛盾与句读歧义</div>
+</header>
+
+<div class="toolbar">
+ <div class="search-wrap">
+  <input id="search" type="search" placeholder="搜索地名、国家、关系或原文关键词…">
+  <div id="searchResults" class="search-results"></div>
+ </div>
+ <div class="toolbar-actions">
+  <button class="toolbtn" id="reset">清空搜索</button>
+  <button class="toolbtn primary" id="print">打印当前专题 / PDF</button>
+ </div>
+</div>
+
+<nav class="tabs" aria-label="专题切换">
+ <button class="tab active" data-view="routes"><span class="num">01</span>西域道路与属国</button>
+ <button class="tab" data-view="north"><span class="num">02</span>康居与北方诸国</button>
+ <button class="tab" data-view="daqin"><span class="num">03</span>大秦交通网络</button>
+ <button class="tab" data-view="rumor"><span class="num">04</span>西极传闻与认知地理</button>
+</nav>
+
+<div class="workspace">
+<main>
+<section class="view active" id="view-routes">
+ <div class="view-head">
+  <div><h2>01　西域道路与政治附属关系</h2><p>先读三条道路的行程顺序，再单独查看各政治实体的隶属记录。</p></div>
+  <div class="context-pill">路线方向：玉门关向西 ←</div>
+ </div>
+ <div class="card route-card">
+  <div class="route-meta"><div class="route-title"><strong>中道</strong><span>原文：从玉门关西出</span></div><span class="route-kind">主要道路</span></div>
+  <div class="route-axis"><span>西端 / 终点方向</span><span>东端 / 起点</span></div>
+  <div class="route-flow-wrap"><div class="route-flow" id="route-middle"></div></div>
+  <div class="route-note">从玉门关发都护井，回三陇沙北头，经居卢仓、沙西井，转西北过龙堆，到故楼兰，转西诣龟兹，至葱岭。</div>
+ </div>
+ <div class="card route-card">
+  <div class="route-meta"><div class="route-title"><strong>新道</strong><span>避开三陇沙与龙堆</span></div><span class="route-kind new">新道</span></div>
+  <div class="route-axis"><span>西端 / 会合处</span><span>东端 / 起点</span></div>
+  <div class="route-flow-wrap"><div class="route-flow" id="route-new"></div></div>
+  <div class="route-note">从玉门关西北出，经横坑，辟三陇沙及龙堆，出五船北，到车师界戊己校尉所治高昌，转西与中道合于龟兹。</div>
+ </div>
+ <div class="card route-card">
+  <div class="route-meta"><div class="route-title"><strong>南道</strong><span>经婼羌、葱岭、县度入大月氏</span></div><span class="route-kind">主要道路</span></div>
+  <div class="route-axis"><span>西端 / 终点方向</span><span>东端 / 起点</span></div>
+  <div class="route-flow-wrap"><div class="route-flow" id="route-south"></div></div>
+  <div class="route-note">从玉门关西出，经婼羌转西，越葱岭，经县度，入大月氏。原文将其称为南道。</div>
+ </div>
+
+ <div class="subhead"><h3>政治隶属记录</h3><span>按原文“皆并属”整理，不表示连续疆界</span></div>
+ <div class="affiliation-grid">
+  <div class="aff-card"><div class="aff-parent">鄯善</div><div class="chips"><span class="country-chip">且志</span><span class="country-chip">小宛</span><span class="country-chip">精绝</span><span class="country-chip">楼兰</span></div><div class="source-caption">南道西行 · excerpt_02 第1行</div></div>
+  <div class="aff-card"><div class="aff-parent">于阗（于寘）</div><div class="chips"><span class="country-chip">戎卢</span><span class="country-chip">扞弥</span><span class="country-chip">渠勒</span><span class="country-chip">皮山</span></div><div class="source-caption">皮山为摘录补字 · excerpt_02 第1行</div></div>
+  <div class="aff-card"><div class="aff-parent">大月氏</div><div class="chips"><span class="country-chip">罽宾</span><span class="country-chip">大夏</span><span class="country-chip">高附</span><span class="country-chip">天竺</span></div><div class="source-caption">excerpt_02 第1行</div></div>
+  <div class="aff-card"><div class="aff-parent">焉耆</div><div class="chips"><span class="country-chip">尉梨</span><span class="country-chip">危须</span><span class="country-chip">山王</span></div><div class="source-caption">中道西行 · excerpt_02 第3行</div></div>
+  <div class="aff-card"><div class="aff-parent">龟兹</div><div class="chips"><span class="country-chip">姑墨</span><span class="country-chip">温宿</span><span class="country-chip">尉头</span></div><div class="source-caption">excerpt_02 第3行</div></div>
+  <div class="aff-card"><div class="aff-parent">疏勒</div><div class="chips"><span class="country-chip">桢中</span><span class="country-chip">莎车</span><span class="country-chip">竭石</span><span class="country-chip">渠沙</span><span class="country-chip">西夜</span><span class="country-chip">依耐</span><span class="country-chip">满犁</span><span class="country-chip">亿若</span><span class="country-chip">榆令</span><span class="country-chip">损毒</span><span class="country-chip">休脩</span><span class="country-chip">琴</span></div><div class="source-caption">excerpt_02 第3行</div></div>
+ </div>
+ <div class="card" style="margin-top:13px">
+  <div class="card-head"><div><h3>西方四国</h3><p>原文在疏勒诸国之后另列，并称“本国也，无增损”。</p></div></div>
+  <div class="chips"><span class="country-chip">大宛</span><span class="country-chip">安息</span><span class="country-chip">条支</span><span class="country-chip">乌弋（排特）</span></div>
+ </div>
+</section>
+
+<section class="view" id="view-north">
+ <div class="view-head">
+  <div><h2>02　康居与北方诸国</h2><p>只把原文明确给出的方位放进方向分组；“同俗”“接壤”“曾经羁属”另列。</p></div>
+  <div class="context-pill">方位参照：康居</div>
+ </div>
+ <div class="ref-card"><strong>康居</strong><span>方位参照中心；王治、属国、游牧活动范围不合并成一个点。</span></div>
+ <div class="subhead"><h3>原文明确的相对方位</h3><span>不是按现代坐标推算</span></div>
+ <div class="direction-grid">
+  <div class="direction-card"><div class="direction-label">康居以北</div><h4><button data-node="dingling">丁令国</button></h4><p>在康居北；胜兵六万，随畜牧。</p><h4><button data-node="beiwuyibie">北乌伊别国</button></h4><p>原文明确记在康居北。</p></div>
+  <div class="direction-card"><div class="direction-label">康居西北</div><h4><button data-node="jiankun">坚昆国</button></h4><p>在康居西北；胜兵三万，随畜牧。</p></div>
+  <div class="direction-card"><div class="direction-label">康居东北</div><h4><button data-node="hude">呼得国</button></h4><p>在葱岭北、乌孙西北、康居东北。三个相对方位应一起检验。</p></div>
+ </div>
+
+ <div class="subhead"><h3>同俗关系</h3><span>不等于臣属关系</span></div>
+ <div class="relation-card">
+  <h4>与康居同俗</h4>
+  <p>原文并列北乌伊别、柳、岩、奄蔡，称“皆与康居同俗”。柳、岩没有在这段文字中获得独立方位，不能为了画图而擅自安排方向。</p>
+  <div class="chips"><button class="country-chip inline-node" data-node="beiwuyibie">北乌伊别</button><button class="country-chip inline-node" data-node="liu">柳</button><button class="country-chip inline-node" data-node="yan">岩</button><button class="country-chip inline-node" data-node="yancai">奄蔡 / 阿兰</button></div>
+ </div>
+
+ <div class="subhead"><h3>奄蔡：接壤、生态与政治状态</h3><span>三类关系分开读</span></div>
+ <div class="two-col">
+  <div class="relation-card">
+   <h4>地理关系</h4>
+   <p>原文接着说“西与大秦、东南与康居接”，并称其“临大泽”。句读上优先以奄蔡为主语，但仍保留主语范围的歧义。</p>
+   <div class="fact-list">
+    <div class="fact"><b>西</b><span>与大秦接</span></div>
+    <div class="fact"><b>东南</b><span>与康居接</span></div>
+    <div class="fact"><b>水体</b><span>临大泽，具体未定</span></div>
+   </div>
+  </div>
+  <div class="relation-card">
+   <h4>政治状态</h4>
+   <p>“故时羁属康居，今不属也。”这是政治关系发生变化的记录，不能直接当成迁徙证据。</p>
+   <div class="quote-card"><p>故时羁属康居，今不属也。</p><small>《魏略·西戎传》工作摘录 · excerpt_04 第4行</small></div>
+  </div>
+ </div>
+ <div class="info-card" style="margin-top:12px">
+  <h4><button class="inline-node" data-node="daze">大泽（未定）</button></h4>
+  <p>“临大泽”是奄蔡的地理线索。不能仅凭这句话将大泽等同北海、黑海、里海、咸海或波罗的海；需要与其他文献的水体记载独立比对。</p>
+ </div>
+
+ <div class="subhead"><h3>共同里程记录</h3><span>呼得、坚昆、丁令三国之后的合并句</span></div>
+ <div class="quote-card">
+  <p>俱去匈奴单于庭安习水七千里，南去车师六国五千里，西南去康居界三千里，西去康居王治八千里。</p>
+  <small>excerpt_04 第7行 · “单于庭安习水”如何断句、距离共用何种参照点，均待校；不换算为现代直线距离。</small>
+ </div>
+
+ <div class="subhead"><h3>北新道与车师后部六国</h3><span>道路经过 + 政治隶属</span></div>
+ <div class="relation-card">
+  <h4><button class="inline-node" data-node="che-shi-rear">车师后部王 · 王治于赖城</button></h4>
+  <div class="chips"><span class="country-chip">东且弥</span><span class="country-chip">西且弥</span><span class="country-chip">单桓</span><span class="country-chip">毕陆</span><span class="country-chip">蒲陆</span><span class="country-chip">乌贪</span></div>
+  <p style="margin-top:9px">原文称北新道西行经过六国，六国皆并属车师后部王。其后说“转西北则乌孙、康居”。</p>
+ </div>
+
+ <div class="subhead"><h3>丁令的分支辨析</h3><span>不能把同名记载合并成一个实体</span></div>
+ <div class="warning-card">
+  <h4><button class="inline-node" data-node="rumor-nations">乌孙以西丁令 ≠ 匈奴北丁令</button></h4>
+  <p>鱼豢专门讨论“此丁令即匈奴北丁令也”的说法，并以匈奴北方另有丁令等国作为辨别依据；又转述乌孙长老关于马胫国的说法。原文倾向认为二者“似其种别也”。</p>
+ </div>
+</section>
+
+<section class="view" id="view-daqin">
+ <div class="view-head">
+  <div><h2>03　大秦交通网络</h2><p>海路、陆路、内部渡河与分支王国分开表达；不再用一张网线图把它们缠在一起。</p></div>
+  <div class="context-pill">独立交通关系层</div>
+ </div>
+ <div class="transport-grid">
+  <div class="transport-card">
+   <h3>安息界 → 大秦海路</h3><p class="desc">从安谷城乘船，直截海西。</p>
+   <div class="flowline"><button class="flow-chip" data-node="angu">安谷城（安息界）</button><span class="flow-arrow">→</span><button class="flow-chip" data-node="daqin">大秦 / 海西</button></div>
+   <div class="time-chips"><span class="time-chip">遇风利：二月</span><span class="time-chip">风迟：或一岁</span><span class="time-chip">无风：或三岁</span></div>
+   <p class="desc" style="margin-top:10px">这是航行时间记录，不能直接换算为固定里程。</p>
+  </div>
+  <div class="transport-card">
+   <h3>安谷城陆道绕海</h3><p class="desc">原文另记一条陆路与南行路线。</p>
+   <div class="flowline"><span class="flow-chip">安谷城陆道</span><span class="flow-arrow warm">→</span><span class="flow-chip">海北</span><span class="flow-arrow warm">→</span><span class="flow-chip">海西</span></div>
+   <div class="flowline"><span class="flow-chip">海西</span><span class="flow-arrow warm">→</span><span class="flow-chip" data-node="chisan">乌迟散城</span><span class="flow-arrow warm">→</span><span class="flow-chip">渡河（一日船程）</span></div>
+   <p class="desc">原文称“复直南行经之乌迟散城，渡一河，乘船一日乃过”。</p>
+  </div>
+  <div class="transport-card">
+   <h3>大秦国下 → 乌丹城</h3><p class="desc">大秦内部的另一段陆行与渡河记录。</p>
+   <div class="flowline"><span class="flow-chip">大秦国下</span><span class="flow-arrow warm">→</span><button class="flow-chip" data-node="wudan">乌丹城</button></div>
+   <div class="flowline"><span class="flow-chip">乌丹城</span><span class="flow-arrow warm">→</span><span class="flow-chip">西南渡河</span><span class="flow-arrow warm">→</span><span class="flow-chip">再渡一河</span></div>
+   <p class="desc">两处均记乘船一日乃过；起点“国下”及河流实体尚未定位。</p>
+  </div>
+  <div class="transport-card">
+   <h3>大秦交通体系总述</h3><p class="desc">不只有海路。</p>
+   <p class="desc" style="font-size:12px;line-height:1.8;color:#56675b">大秦道既从海北陆通，又循海而南，与交趾七郡外夷比；另有水道通益州、永昌。鱼豢指出前人只论水道、不知有陆道。</p>
+   <div class="source-caption">excerpt_03 第3行</div>
+  </div>
+ </div>
+
+ <div class="subhead"><h3>大秦六个主要分支王国</h3><span>大秦有数十小王，鱼豢在此列举较大的六支</span></div>
+ <div class="branch-grid">
+  <div class="branch-card"><button data-node="zesan">泽散</button><p>治在海中央；北至驴分，水行半年，风疾时一月；最与安息安谷城相近。至大秦都的里数不知。</p><span class="branch-tag">海上关系</span></div>
+  <div class="branch-card"><button data-node="lufen">驴分</button><p>王治距大秦都二千里；从驴分城西之大秦渡海，记有长二百三十里的“飞桥”。</p><span class="branch-tag">里程 / 渡海</span></div>
+  <div class="branch-card"><button data-node="qielan">且兰</button><p>从思陶国直南渡河，再直西行三千里至且兰；之后向西六百里至汜复。</p><span class="branch-tag">陆路 / 渡河</span></div>
+  <div class="branch-card"><button data-node="sifu">汜复</button><p>且兰西行六百里至汜复；南道会于汜复。王治与于罗之间另有渡海及三百四十里记载。</p><span class="branch-tag">路线会合点</span></div>
+  <div class="branch-card"><button data-node="xiandu">贤督</button><p>路线叙述称从汜复西南至贤督；但王治方位句称其在汜复东北六百里。</p><span class="branch-tag" style="background:var(--red-bg);color:#9b5f4e">方向冲突</span></div>
+  <div class="branch-card"><button data-node="yuluo">于罗</button><p>于罗属大秦，王治在汜复东北；另有汜复东北三百四十里渡海的记载。</p><span class="branch-tag">东北 / 渡海</span></div>
+ </div>
+
+ <div class="two-col" style="margin-top:12px">
+  <div class="warning-card">
+   <h4>贤督方向冲突：两条原文不能强行合并</h4>
+   <p>路线句：“南道会汜复，乃西南之贤督国。”<br>王治句：“其治东北去汜复六百里。”<br>本图保留两条相反方向，不擅自改字、改方位或替文本选边。</p>
+   <div class="source-caption">excerpt_03 第4行</div>
+  </div>
+  <div class="relation-card">
+   <h4><button class="inline-node" data-node="silo">斯罗国（安息属国）</button></h4>
+   <p>斯罗不属于大秦六个分支王国。原文明确说“斯罗国属安息，与大秦接也”。路线又记于罗东北渡河、斯罗东北再渡河；其后路线端点未在摘录中明确。</p>
+  </div>
+ </div>
+
+ <div class="subhead"><h3>南方海域线索</h3><span>与海西、大秦西海分开</span></div>
+ <div class="south-row">
+  <span class="label">原文向南：</span><span class="flow-chip" data-node="qielan">且兰</span><span class="flow-arrow">+</span><span class="flow-chip" data-node="sifu">汜复</span><span class="flow-arrow warm">→</span><span class="flow-chip">积石</span><span class="flow-arrow warm">→</span><span class="flow-chip">大海</span><span class="label">出珊瑚、真珠</span>
+ </div>
+ <div class="source-caption">excerpt_04 第1行。原文地理线索，不在此处推定现代海域。</div>
+</section>
+
+<section class="view" id="view-rumor">
+ <div class="view-head">
+  <div><h2>04　西极传闻与认知地理</h2><p>这是鱼豢明确标记为“所传闻”的西方序列，不应混入已记载的交通路线。</p></div>
+  <div class="context-pill">传闻层 · 不作坐标定位</div>
+ </div>
+ <div class="card">
+  <div class="card-head"><div><h3>西向传闻链</h3><p>按原文的叙述次序排列；箭头只表示文本中的“以西”。</p></div><span class="route-kind">认知地理</span></div>
+  <div class="chain-wrap"><div class="chain" id="rumor-chain"></div></div>
+  <div class="route-note">“大秦西有海水，海水西有河水……”这一串关系与《魏略》前面的海西交通记载不是同一条路线，不能因为都出现“海”或“大秦”就自动合并。</div>
+ </div>
+ <div class="limit-quote">
+  <strong>鱼豢对证据边界的明确说明</strong>
+  <p>四国西有黑水，所传闻西之极矣。</p>
+ </div>
+ <div class="subhead"><h3>其他远方传闻</h3><span>转述来源与正文地理记载分开</span></div>
+ <div class="two-col">
+  <div class="relation-card">
+   <h4><button class="inline-node" data-node="rumor-nations">马胫国</button></h4>
+   <p>来自乌孙长老关于北丁令的转述。鱼豢记其人形、足部特征与善走等描述；这是长老传闻，不是可直接落图的实地记录。</p>
+  </div>
+  <div class="relation-card">
+   <h4><button class="inline-node" data-node="rumor-nations">短人国</button></h4>
+   <p>来自康居长老转述商旅故事；原文称其在康居西北，距离康居可万余里。来源链与距离精度都需要单独评价。</p>
+  </div>
+ </div>
+ <div class="info-card" style="margin-top:12px">
+  <h4>本层使用规则</h4>
+  <p>保留原文次序、异文与传闻来源；不把西王母、修流沙、黑水等名称强行对应现代地理实体，也不拿它们反向移动已经有明确行程依据的西域诸国。</p>
+ </div>
+</section>
+
+<div class="legend">
+ <div class="legend-item"><span class="legend-dot"></span>道路行程</div>
+ <div class="legend-item"><span class="legend-dot blue"></span>海路 / 渡河 / 新道</div>
+ <div class="legend-item"><span class="legend-dot green"></span>政治隶属 / 方位参照</div>
+ <div class="legend-item"><span class="legend-dot gray"></span>同俗 / 传闻</div>
+ <div class="legend-item"><span class="legend-dot red"></span>原文冲突 / 待校</div>
+</div>
+</main>
+
+<aside class="inspector" aria-live="polite">
+ <div class="inspector-head">
+  <div class="eyebrow">SOURCE INSPECTOR / 原典核查</div>
+  <h2 id="detailTitle">节点与证据</h2>
+  <p id="detailType">选择任意地名或国家，查看原文与当前判断。</p>
+ </div>
+ <div class="inspector-body" id="detailBody">
+  <div class="hint">这张图把四种不同问题拆开：道路怎么走、谁与谁有政治关系、交通记载如何连接、哪些内容只是传闻。点击节点后，这里显示对应原句、来源行号与尚未解决的问题。</div>
+  <div class="hint-stat"><div><b>4</b><span>独立专题视图</span></div><div><b>134</b><span>关系编号 WL001—134</span></div></div>
+ </div>
+</aside>
+</div>
+
+<div class="footer">
+ <span>western-regions-atlas · WEILUE / Atlas V0.5 · 非比例关系图</span>
+ <div class="footer-links">
+  <a href="https://github.com/juemin4-source/western-regions-atlas/blob/main/readings/WEILUE_XIRONG_v0.04.md" target="_blank" rel="noopener">研究笔记 ↗</a>
+  <a href="https://github.com/juemin4-source/western-regions-atlas/blob/main/constraints/WEILUE_XIRONG.tsv" target="_blank" rel="noopener">WL 关系表 ↗</a>
+  <a href="https://github.com/juemin4-source/western-regions-atlas/blob/main/maps/western_regions_atlas_v02.svg" target="_blank" rel="noopener">全域底图 V0.2 ↗</a>
+ </div>
+</div>
+</div>
+
+<script>
+'use strict';
+const details={
+yumen:{name:'玉门关',type:'交通起点 / 魏略道路',relation:'《魏略》将西域道路归纳为前二道、今三道；三条道路均从玉门关出发。',quote:'从敦煌玉门关入西域，前有二道，今有三道。',source:'WEILUE_XIRONG_excerpt_01.txt',line:3,caution:'这是魏略所述交通体系的起点，不意味着三条道路在所有时代同时存在。'},
+duhujing:{name:'都护井',type:'中道节点',relation:'中道从玉门关出发，发都护井，再回三陇沙北头，经居卢仓。',quote:'從玉門關西出，發都護井，回三隴沙北頭，經居盧倉。',source:'WEILUE_XIRONG_excerpt_01.txt',line:5,caution:'“都护井”是道路节点，不能仅凭名称认定为都护府治所。'},
+sanlongsha:{name:'三陇沙北头',type:'中道节点',relation:'中道经过此处后，经居卢仓、沙西井，转西北过龙堆到故楼兰。',quote:'回三隴沙北頭，經居盧倉，從沙西井轉西北，過龍堆，到故樓蘭。',source:'WEILUE_XIRONG_excerpt_01.txt',line:5,caution:'“北头”是原文地名/方位表达，暂不等同某个现代沙漠边缘。'},
+julucang:{name:'居卢仓',type:'中道节点',relation:'中道从三陇沙北头经居卢仓，再经沙西井。',quote:'回三隴沙北頭，經居盧倉。',source:'WEILUE_XIRONG_excerpt_01.txt',line:5,caution:'本图只表示路线顺序，不提供现代坐标。'},
+shaxijing:{name:'沙西井',type:'中道节点',relation:'中道从沙西井转西北，经过龙堆到故楼兰。',quote:'從沙西井轉西北，過龍堆，到故樓蘭。',source:'WEILUE_XIRONG_excerpt_01.txt',line:5,caution:'井名作为交通节点保留，未推定其与其他同名水井的关系。'},
+longdui:{name:'龙堆',type:'中道节点 / 地貌名称',relation:'位于沙西井与故楼兰之间的行程序列中。',quote:'從沙西井轉西北，過龍堆，到故樓蘭。',source:'WEILUE_XIRONG_excerpt_01.txt',line:5,caution:'此处不与所有文献中的“白龙堆”自动合并。'},
+guluolan:{name:'故楼兰',type:'中道节点 / 历史城邑',relation:'中道过龙堆到故楼兰，再转西至龟兹、至葱岭。',quote:'過龍堆，到故樓蘭，轉西詣龜茲，至蔥領。',source:'WEILUE_XIRONG_excerpt_01.txt',line:5,caution:'“故楼兰”是路线上的城邑节点，不等于鄯善国所有时期的王治与疆域。'},
+qiuci:{name:'龟兹',type:'中道与新道会合节点',relation:'中道到达龟兹后至葱岭；新道从高昌转西，与中道会合于龟兹。',quote:'轉西詣龜茲，至蔥領。／轉西與中道合龜茲。',source:'WEILUE_XIRONG_excerpt_01.txt',line:5,caution:'两条道路会合是交通关系，不表示新道和中道全程重合。'},
+congling:{name:'葱岭',type:'道路方向节点 / 山地名称',relation:'南道越葱岭、经县度入大月氏；中道也到葱岭。',quote:'越蔥領，經縣度，入大月氏，爲南道。',source:'WEILUE_XIRONG_excerpt_01.txt',line:4,caution:'不把魏略此处“葱岭”直接固定到现代单一山脉边界。'},
+hengkeng:{name:'横坑',type:'新道节点',relation:'新道从玉门关西北出，经过横坑，避开三陇沙及龙堆。',quote:'從玉門關西北出，經橫坑，辟三隴沙及龍堆。',source:'WEILUE_XIRONG_excerpt_01.txt',line:6,caution:'新道路线的实际启用时间和使用频率仍需与汉书新道材料分期对读。'},
+wuchuanbei:{name:'五船北',type:'新道节点',relation:'新道避开三陇沙及龙堆后出五船北，再至高昌。',quote:'辟三隴沙及龍堆，出五船北，到車師界戊己校尉所治高昌。',source:'WEILUE_XIRONG_excerpt_01.txt',line:6,caution:'保留“五船北”原名，不改作“五舩北”等异文，待版本校勘。'},
+gaochang:{name:'高昌',type:'新道节点 / 戊己校尉治所',relation:'车师界戊己校尉所治高昌，是新道上的节点；新道再向西与中道合于龟兹。',quote:'到車師界戊己校尉所治高昌，轉西與中道合龜茲。',source:'WEILUE_XIRONG_excerpt_01.txt',line:6,caution:'魏略叙述对应的时代层，不将高昌的所有历史阶段合并。'},
+ruoqiang:{name:'婼羌',type:'南道节点 / 羌人活动地域',relation:'南道从玉门关出，经婼羌转西，越葱岭、经县度，进入大月氏。',quote:'從玉門關西出，經婼羌轉西，越蔥領，經縣度，入大月氏，爲南道。',source:'WEILUE_XIRONG_excerpt_01.txt',line:4,caution:'婼羌在其他史料中还涉及狭长分布带；本图只表示道路经过，不将其画成点状王城。'},
+xiandu:{name:'县度',type:'南道节点 / 山口或险道名称',relation:'南道越葱岭后经县度入大月氏。',quote:'越蔥領，經縣度，入大月氏。',source:'WEILUE_XIRONG_excerpt_01.txt',line:4,caution:'不以此处一条道路句直接锁定现代山口坐标。'},
+dayuezhi:{name:'大月氏',type:'南道目的区域 / 政治实体',relation:'魏略称南道越葱岭、经县度进入大月氏；又称罽宾、大夏、高附、天竺并属大月氏。',quote:'入大月氏，爲南道。／罽賓國、大夏國、高附國、天竺國皆並屬大月氏。',source:'WEILUE_XIRONG_excerpt_01.txt',line:4,caution:'大月氏王庭、属国与活动部众须分层，不把此处属国名单当作同一时期的固定疆域。'},
+'shanshan':{name:'鄯善下属四国',type:'政治隶属集合',relation:'且志、小宛、精绝、楼兰皆并属鄯善。',quote:'且志國、小宛國、精絕國、樓蘭國皆並屬鄯善也。',source:'WEILUE_XIRONG_excerpt_02.txt',line:1,caution:'“并属”是政治关系，不等于四国都城与鄯善王治重合，也不证明连续国界。'},
+yutian:{name:'于阗下属四国',type:'政治隶属集合',relation:'戎卢、扞弥、渠勒、皮山并属于阗。',quote:'戎盧國、扞彌國、渠勒國、〔皮山國〕皆並屬於寘。',source:'WEILUE_XIRONG_excerpt_02.txt',line:1,caution:'皮山为摘录中方括号补字，须保留补字状态；扞弥有异文。'},
+'dayuezhi-aff':{name:'大月氏下属四国',type:'政治隶属集合',relation:'罽宾、大夏、高附、天竺皆并属大月氏。',quote:'罽賓國、大夏國、高附國、天竺國皆並屬大月氏。',source:'WEILUE_XIRONG_excerpt_02.txt',line:1,caution:'此为魏略记述时代的政治关系，不回填到张骞时代。'},
+yanqi:{name:'焉耆下属三国',type:'政治隶属集合',relation:'尉梨、危须、山王皆并属焉耆。',quote:'尉梨國、危須國、山王國皆並屬焉耆。',source:'WEILUE_XIRONG_excerpt_02.txt',line:3,caution:'山王与其他史料的山国记载是否同一实体，暂不合并。'},
+'qiuci-aff':{name:'龟兹下属三国',type:'政治隶属集合',relation:'姑墨、温宿、尉头皆并属龟兹。',quote:'姑墨國、溫宿國、尉頭國皆並屬龜茲也。',source:'WEILUE_XIRONG_excerpt_02.txt',line:3,caution:'政治隶属与道路通行分开记录；尉头南接疏勒的山道不通，不可由邻接推定可通行。'},
+shule:{name:'疏勒下属诸国',type:'政治隶属集合',relation:'桢中、莎车、竭石、渠沙、西夜、依耐、满犁、亿若、榆令、损毒、休脩、琴并属疏勒。',quote:'楨中國、莎車國、竭石國、渠沙國、西夜國、依耐國、滿犁國、億若國、榆令國、損毒國、休脩國、琴國皆並屬疏勒。',source:'WEILUE_XIRONG_excerpt_02.txt',line:3,caution:'十二个名称按原文保留；不将同名或音近国自动合并。'},
+'daze':{name:'大泽（未定）',type:'水体 / 传闻与生态线索',relation:'奄蔡逐水草，临大泽。汉书另有“无崖大泽，盖北海云”的推测，但这两条材料不是同一句、也不是已证同一水体。',quote:'其國多名貂，畜牧逐水草，臨大澤。',source:'WEILUE_XIRONG_excerpt_04.txt',line:4,caution:'本图只将大泽作为未定水体线索，不标为北海、黑海、里海、咸海或波罗的海。'},
+hude:{name:'呼得国',type:'康居周边北方国家',relation:'在葱岭北、乌孙西北、康居东北；胜兵万余，随畜牧，出好马、有貂。',quote:'呼得國在蔥嶺北，烏孫西北，康居東北，勝兵萬餘人，隨畜牧，出好馬，有貂。',source:'WEILUE_XIRONG_excerpt_04.txt',line:5,caution:'三个相对方位必须同时检验；不将“胜兵”人数当作精确人口普查。'},
+jiankun:{name:'坚昆国',type:'康居西北的游牧政治体',relation:'在康居西北，胜兵三万人，随畜牧，多貂、有好马。',quote:'堅昆國在康居西北，勝兵三萬人，隨畜牧，亦多貂，有好馬。',source:'WEILUE_XIRONG_excerpt_04.txt',line:6,caution:'《通典》相关材料在方位和人数上有异文；本图保留魏略本句，不拿后出材料覆盖。'},
+dingling:{name:'丁令国（康居北）',type:'北方游牧政治体',relation:'在康居北，胜兵六万人，随畜牧，出名鼠皮、白昆子、青昆子皮。',quote:'丁令國在康居北，勝兵六萬人，隨畜牧，出名鼠皮，白昆子、青昆子皮。',source:'WEILUE_XIRONG_excerpt_04.txt',line:7,caution:'鱼豢随后区分乌孙以西丁令与匈奴北丁令；地图不将两者合并。'},
+beiwuyibie:{name:'北乌伊别国',type:'康居北方国家',relation:'原文明确说北乌伊别国在康居北；其后又列柳、岩、奄蔡，均与康居同俗。',quote:'北烏伊別國在康居北，又有柳國，又有岩國，又有奄蔡國一名阿蘭，皆與康居同俗。',source:'WEILUE_XIRONG_excerpt_04.txt',line:4,caution:'“同俗”不等于臣属、同一族群或连续疆域。'},
+liu:{name:'柳国',type:'康居同俗诸国之一',relation:'与北乌伊别、岩、奄蔡等被并列，皆与康居同俗。',quote:'又有柳國，又有岩國，又有奄蔡國一名阿蘭，皆與康居同俗。',source:'WEILUE_XIRONG_excerpt_04.txt',line:4,caution:'原文未给柳国独立方位，图上位置仅为关系排版，不代表实体坐标。'},
+yan:{name:'岩国',type:'康居同俗诸国之一',relation:'与北乌伊别、柳、奄蔡等被并列，皆与康居同俗。',quote:'又有柳國，又有岩國，又有奄蔡國一名阿蘭，皆與康居同俗。',source:'WEILUE_XIRONG_excerpt_04.txt',line:4,caution:'原文未给岩国独立方位，图上位置仅为关系排版，不代表实体坐标。'},
+yancai:{name:'奄蔡 / 阿兰',type:'康居周边政治实体',relation:'与康居同俗；临大泽、逐水草；过去羁属康居，魏略叙述时已不属。接壤句优先以奄蔡为主语，但句读范围仍保留备选。',quote:'又有奄蔡國一名阿蘭，皆與康居同俗。西與大秦東南與康居接。其國多名貂，畜牧逐水草，臨大澤，故時羈屬康居，今不屬也。',source:'WEILUE_XIRONG_excerpt_04.txt',line:4,caution:'这里呈现的是政治关系变化，不是迁徙证据。西接大秦、东南接康居与临大泽须共同检验；不可凭一条句子定为某个现代海域。'},
+kangju:{name:'康居',type:'区域性政治中心 / 多中心活动网络',relation:'魏略以康居为参照，描述其北部及西北的若干游牧政治体；“同俗”与“羁属”应分开。',quote:'北烏伊別國在康居北……皆與康居同俗。／故時羈屬康居，今不屬也。',source:'WEILUE_XIRONG_excerpt_04.txt',line:4,caution:'康居不是单一坐标点。王治、活动部众、附属政权和季节性牧地应分别处理。'},
+wusun:{name:'乌孙',type:'西域北方政治实体',relation:'北新道六国之后，原文说“转西北则乌孙、康居”；呼得又在乌孙西北。',quote:'轉西北則烏孫、康居，本國無增損也。',source:'WEILUE_XIRONG_excerpt_04.txt',line:3,caution:'此句“本国无增损”的含义仍待校；不能据此断言疆域没有变化。'},
+'daxin-west':{name:'大秦（与奄蔡接壤关系）',type:'接壤关系参照',relation:'奄蔡句优先读作西与大秦接、东南与康居接。',quote:'西與大秦東南與康居接。',source:'WEILUE_XIRONG_excerpt_04.txt',line:4,caution:'这是关系拓扑，不足以定位大秦东界或奄蔡的现代位置。'},
+'three-north':{name:'呼得、坚昆、丁令三国距离',type:'古里程 / 句读未定',relation:'原文记三国与匈奴单于庭安习水、车师六国、康居界、康居王治的距离。',quote:'俱去匈奴單于庭安習水七千里，南去車師六國五千里，西南去康居界三千里，西去康居王治八千里。',source:'WEILUE_XIRONG_excerpt_04.txt',line:7,caution:'“单于庭安习水”如何断句、三国距离是否共用同一参照点、康居界与王治的里程端点不同，均未解决；不换算现代直线距离。'},
+'che-shi-rear':{name:'车师后部六国',type:'政治隶属集合 / 北新道',relation:'北新道西行经过东且弥、西且弥、单桓、毕陆、蒲陆、乌贪，皆属车师后部王；王治于赖城。',quote:'北新道西行，至東且彌國、西且彌國、單桓國、畢陸國、蒲陸國、烏貪國，皆並屬車師後部王。王治于賴城。',source:'WEILUE_XIRONG_excerpt_04.txt',line:3,caution:'六国是政治隶属集合，不意味着六国处在同一城或连续疆界。北新道起点未在此句重述。'},
+angu:{name:'安谷城',type:'安息界城邑 / 大秦海路起点',relation:'从安息界安谷城乘船，直截海西前往大秦；航程受风况影响极大。',quote:'從安息界安穀城乘船，直截海西，遇風利二月到，風遲或一歲，無風或三歲。',source:'WEILUE_XIRONG_excerpt_02.txt',line:3,caution:'此处是海路起点与航行时间，不据此换算海域或直线距离。'},
+daqin:{name:'大秦 / 海西',type:'西方大国 / 交通网络中心',relation:'魏略称大秦又号犁靬，在安息、条支西大海之西；其国在海西，海西有迟散城，并有河流、海域与陆海交通。',quote:'大秦國一號犁靬，在安息、條支西大海之西……其國在海西，故俗謂之海西。',source:'WEILUE_XIRONG_excerpt_02.txt',line:3,caution:'“海西”是文献称谓和相对方位，不自动等同一个现代海岸线；大秦西海与积石南海、西极黑水分开。'},
+wudan:{name:'乌丹城',type:'大秦内部交通节点',relation:'从大秦国下直北至乌丹城，之后向西南渡河。',quote:'從國下直北至烏丹城，西南又渡一河，乘船一日乃過。',source:'WEILUE_XIRONG_excerpt_02.txt',line:3,caution:'“国下”起点及河流实体未定位；图只表达文字路线。'},
+chisan:{name:'迟散城',type:'大秦内部交通节点',relation:'海西有迟散城；陆路绕海后南行经迟散城，并有渡河。',quote:'海西有遲散城……復直南行經之烏遲散城，渡一河，乘船一日乃過。',source:'WEILUE_XIRONG_excerpt_02.txt',line:3,caution:'文本存在“迟散城 / 乌迟散城”等形式，暂不静默归一。'},
+'daxin-branches':{name:'大秦王治与分支王国',type:'政治结构',relation:'大秦有数十小王，鱼豢列举泽散、驴分、且兰、贤督、汜复、于罗六个较大的分支王国；王治城周回百余里，有官曹文书、五宫、三十六将。',quote:'其國置小王數十……置三十六將……其別枝封小國，曰澤散王，曰驢分王，曰且蘭王，曰賢督王，曰汜復王，曰于羅王。',source:'WEILUE_XIRONG_excerpt_03.txt',line:2,caution:'“别枝封小国”不能直接等同现代省份或罗马行省制度；六王是鱼豢列举的主要分支，不是全部小王国。'},
+zesan:{name:'泽散王国',type:'大秦分支王国',relation:'治在海中央，北至驴分；水行半年，风疾时一月到；最接近安息安谷城，西南至大秦都里数不知。',quote:'其治在海中央，北至驢分，水行半歲，風疾時一月到，最與安息安谷城相近。',source:'WEILUE_XIRONG_excerpt_03.txt',line:4,caution:'“海中央”与航行时间是文本关系，不代表已知海域中的岛屿坐标。'},
+lufen:{name:'驴分王国',type:'大秦分支王国',relation:'王治距大秦都二千里；从驴分城西之大秦渡海，有长二百三十里的飞桥。',quote:'其治去大秦都二千里。從驢分城西之大秦渡海，飛橋長二百三十里。',source:'WEILUE_XIRONG_excerpt_03.txt',line:4,caution:'“飞桥”具体设施性质未明，不能先验解释为跨海固定桥梁。'},
+qielan:{name:'且兰王国',type:'大秦分支王国',relation:'从思陶直南渡河，再直西行三千里至且兰；且兰再向西六百里至汜复。',quote:'從思陶國直南渡河，乃直西行之且蘭三千里……從且蘭復直西行之汜復國六百里。',source:'WEILUE_XIRONG_excerpt_03.txt',line:4,caution:'思陶、河流和三千里路线均未定位；“河南”句读及路线端点仍待校。'},
+sifu:{name:'汜复王国',type:'大秦分支王国',relation:'且兰向西六百里到汜复；南道在汜复会合。汜复与于罗相距三百四十里并涉及渡海。',quote:'從且蘭復直西行之汜復國六百里。南道會汜復……其治東北去于羅三百四十里渡海也。',source:'WEILUE_XIRONG_excerpt_03.txt',line:4,caution:'贤督相对汜复的方向存在文本内部张力：路线叙述称西南，王治方位句称东北。汜复与于罗的东北关系则可按同一方向理解，但渡海方式待考。'},
+xiandu:{name:'贤督王国',type:'大秦分支王国 / 方位冲突',relation:'王治东北距汜复六百里；但路线叙述称南道在汜复会合后，西南至贤督。',quote:'南道會汜復，乃西南之賢督國。／其治東北去汜復六百里。',source:'WEILUE_XIRONG_excerpt_03.txt',line:4,caution:'两处方向不能同时按简单平面关系成立。网页以冲突线保留两种说法，不替原文选边。'},
+yuluo:{name:'于罗王国',type:'大秦分支王国',relation:'汜复东北三百四十里渡海可至；于罗又位于汜复东北，之后向东北渡河。',quote:'其治東北去于羅三百四十里渡海也。于羅屬大秦，其治在汜復東北。',source:'WEILUE_XIRONG_excerpt_03.txt',line:4,caution:'此处两句的方向可相互支持，但海域、路线与里程端点仍未确定。'},
+silo:{name:'斯罗国',type:'安息属国 / 大秦边界邻接',relation:'原文称斯罗属安息，与大秦接壤；从于罗方向继续东北渡河的路线叙述也提及斯罗。',quote:'從于羅東北又渡河，斯羅東北又渡河。斯羅國屬安息，與大秦接也。',source:'WEILUE_XIRONG_excerpt_03.txt',line:4,caution:'斯罗不属于大秦六个分支王国；它是安息属国并与大秦接壤。'},
+'west-0':{name:'大秦西海水',type:'西极传闻链起点',relation:'魏略以大秦西侧海水开启一条向西的传闻地理序列。',quote:'大秦西有海水，海水西有河水。',source:'WEILUE_XIRONG_excerpt_04.txt',line:2,caution:'不与大秦内部的海西、积石南海或其他文献中的西海自动合并。'},
+'west-1':{name:'河水',type:'西极传闻链',relation:'位于大秦西海水以西；其后接大山。',quote:'大秦西有海水，海水西有河水，河水西南北行有大山。',source:'WEILUE_XIRONG_excerpt_04.txt',line:2,caution:'原句“河水西南北行有大山”句读未定，不能擅自读成河流向西南流或山脉南北走向。'},
+'west-2':{name:'大山',type:'西极传闻链',relation:'位于河水以西，其后又有赤水。',quote:'河水西南北行有大山，西有赤水。',source:'WEILUE_XIRONG_excerpt_04.txt',line:2,caution:'传闻链，不作为实测山系。'},
+'west-3':{name:'赤水',type:'西极传闻链',relation:'位于大山以西，白玉山在其西。',quote:'西有赤水，赤水西有白玉山。',source:'WEILUE_XIRONG_excerpt_04.txt',line:2,caution:'不以名称颜色或“赤水”直接对应某条现代河流。'},
+'west-4':{name:'白玉山',type:'西极传闻链',relation:'赤水以西；原文称白玉山有西王母。',quote:'赤水西有白玉山，白玉山有西王母。',source:'WEILUE_XIRONG_excerpt_04.txt',line:2,caution:'不同数字转录有“白王山/白玉山”异文；本图按 V0.04 工作摘录字形，仍需版本校勘。'},
+'west-5':{name:'西王母',type:'古代地理传统 / 传闻',relation:'被放在白玉山之后、修流沙之前的西向序列中。',quote:'白玉山有西王母，西王母西有修流沙。',source:'WEILUE_XIRONG_excerpt_04.txt',line:2,caution:'此处不能证明西王母是现代地图上的某一座山、城或族群，也不说明鱼豢亲自到访。'},
+'west-6':{name:'修流沙',type:'西极传闻链 / 传统地理',relation:'位于西王母以西，四国在流沙以西。',quote:'西王母西有修流沙，流沙西有大夏國、堅沙國、屬繇國、月氏國。',source:'WEILUE_XIRONG_excerpt_04.txt',line:2,caution:'保留“修”字；不自动等同汉代白龙堆或现代某片沙漠。'},
+'west-7':{name:'大夏、坚沙、属繇、月氏',type:'西极传闻链 / 旧文本传统',relation:'四国被放在流沙以西、黑水以东的西向序列中。',quote:'流沙西有大夏國、堅沙國、屬繇國、月氏國，四國西有黑水。',source:'WEILUE_XIRONG_excerpt_04.txt',line:2,caution:'与《山海经·海内东经》存在显著文本平行，可能叠加较早地理传统；不是一条已验证的连续西行路线。'},
+'west-8':{name:'黑水',type:'西极传闻链终点',relation:'四国以西有黑水，鱼豢称这是传闻所及的西方极限。',quote:'四國西有黑水，所傳聞西之極矣。',source:'WEILUE_XIRONG_excerpt_04.txt',line:2,caution:'作者明确标记“所传闻”，不得将黑水当作亲历测绘的西界。'},
+'rumor-nations':{name:'马胫国、短人国与北方丁令',type:'多层转述 / 异人国传闻',relation:'马胫国来自乌孙长老转述；短人国来自康居长老所传商旅故事；匈奴北丁令是鱼豢另行区分的另一支丁令。',quote:'烏孫長老言北丁令有馬脛國……／短人國在康居西北……康居長老傳聞常有商度此國去康居可萬餘里。',source:'WEILUE_XIRONG_excerpt_04.txt',line:8,caution:'异人国故事不进入实体地理定位；匈奴北丁令与乌孙以西丁令不可合并。'}
+};
+details["xiandu-pass"]={name:"县度",type:"南道节点 / 山口或险道名称",relation:"南道越葱岭后经县度，进入大月氏。",quote:"從玉門關西出，經婼羌轉西，越蔥領，經縣度，入大月氏，爲南道。",source:"WEILUE_XIRONG_excerpt_01.txt",line:4,caution:"不以此处一条道路句直接锁定现代山口坐标。注意：大秦分支王国“贤督”是另一个节点，二者不能混为一谈。"};
+details["southern-sea"]={name:"积石以南的大海",type:"南方海域线索",relation:"原文称且兰、汜复直南到积石，积石以南有大海，产珊瑚、真珠。",quote:"且蘭、汜復直南，乃有積石，積石南乃有大海，出珊瑚，真珠。",source:"WEILUE_XIRONG_excerpt_04.txt",line:1,caution:"这是独立的南方海域线索，不应与大秦西侧海水、海西或西极传闻链中的海水合并。"};
+const sections={
+ routes:["yumen","duhujing","sanlongsha","julucang","shaxijing","longdui","guluolan","qiuci","congling","hengkeng","wuchuanbei","gaochang","ruoqiang","xiandu-pass","dayuezhi","shanshan","yutian","dayuezhi-aff","yanqi","qiuci-aff","shule"],
+ north:["daze","hude","jiankun","dingling","beiwuyibie","liu","yan","yancai","kangju","wusun","daxin-west","three-north","che-shi-rear","rumor-nations"],
+ daqin:["angu","daqin","wudan","chisan","daxin-branches","zesan","lufen","qielan","sifu","xiandu","yuluo","silo","southern-sea"],
+ rumor:["west-0","west-1","west-2","west-3","west-4","west-5","west-6","west-7","west-8","rumor-nations"]
+};
+const sectionOf={};Object.keys(sections).forEach(function(s){sections[s].forEach(function(k){if(!sectionOf[k])sectionOf[k]=s;});});
+const sourceRoot="https://github.com/juemin4-source/western-regions-atlas/blob/main/sources/";
+function makeNode(id,label,extra){const b=document.createElement("button");b.type="button";b.className="route-node"+(extra?" "+extra:"");b.dataset.node=id;b.textContent=label;return b;}
+function makeArrow(cls){const a=document.createElement("span");a.className="route-arrow"+(cls?" "+cls:"");a.textContent="←";return a;}
+function renderRoute(id,items,kind){const root=document.getElementById(id);items.forEach(function(item,i){if(i)root.appendChild(makeArrow(kind==="new"?"blue":""));root.appendChild(makeNode(item[0],item[1],item[2]||""));});}
+renderRoute("route-middle",[
+ ["congling","葱岭"],["qiuci","龟兹"],["guluolan","故楼兰"],["longdui","龙堆"],["shaxijing","沙西井"],["julucang","居卢仓"],["sanlongsha","三陇沙北头","long"],["duhujing","都护井"],["yumen","玉门关"]
+]);
+renderRoute("route-new",[
+ ["qiuci","龟兹"],["gaochang","高昌"],["wuchuanbei","五船北"],["hengkeng","横坑"],["yumen","玉门关"]
+],"new");
+renderRoute("route-south",[
+ ["dayuezhi","大月氏"],["xiandu-pass","县度"],["congling","葱岭"],["ruoqiang","婼羌"],["yumen","玉门关"]
+]);
+const chain=document.getElementById("rumor-chain");
+[["west-0","大秦西海水"],["west-1","河水"],["west-2","大山"],["west-3","赤水"],["west-4","白玉山"],["west-5","西王母"],["west-6","修流沙"],["west-7","大夏 / 坚沙 / 属繇 / 月氏","wide"],["west-8","黑水"]].forEach(function(item,i){if(i){const a=document.createElement("span");a.className="route-arrow";a.textContent="→";chain.appendChild(a);}chain.appendChild(makeNode(item[0],item[1],item[2]||""));});
+function switchView(name){document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("active",b.dataset.view===name);});document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+name);});}
+document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){switchView(b.dataset.view);});});
+function appendText(parent,tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=value;parent.appendChild(e);return e;}
+function selectNode(id){const d=details[id];if(!d)return;const section=sectionOf[id];if(section)switchView(section);document.querySelectorAll("[data-node].selected").forEach(function(n){n.classList.remove("selected");});document.querySelectorAll('[data-node="'+id+'"]').forEach(function(n){n.classList.add("selected");});document.getElementById("detailTitle").textContent=d.name;document.getElementById("detailType").textContent=d.type;const body=document.getElementById("detailBody");body.innerHTML="";appendText(body,"div","meta-label","关系与原文解读");appendText(body,"div","detail-text",d.relation);appendText(body,"div","meta-label","原典摘录");appendText(body,"div","detail-quote","“"+d.quote+"”");appendText(body,"div","meta-label","研究状态 / 注意事项");appendText(body,"div","detail-caution",d.caution);const a=appendText(body,"a","source-link",d.source+" · 第 "+d.line+" 行 ↗");a.href=sourceRoot+d.source+"#L"+d.line;a.target="_blank";a.rel="noopener";}
+document.addEventListener("click",function(e){const n=e.target.closest("[data-node]");if(n)selectNode(n.dataset.node);});
+const search=document.getElementById("search"),results=document.getElementById("searchResults");
+function renderResults(q){results.innerHTML="";if(!q){results.classList.remove("show");return;}const matches=Object.keys(details).filter(function(id){const d=details[id];return ((d.name||"")+" "+(d.type||"")+" "+(d.relation||"")+" "+(d.quote||"")+" "+id).toLowerCase().includes(q);}).slice(0,12);if(!matches.length){appendText(results,"div","search-empty","没有找到匹配的地名或关系。");}else{matches.forEach(function(id){const d=details[id],b=document.createElement("button");b.type="button";b.className="search-result";const left=document.createElement("strong");left.textContent=d.name;const right=document.createElement("small");right.textContent=({routes:"道路与属国",north:"康居与北方",daqin:"大秦交通",rumor:"西极传闻"})[sectionOf[id]]||"研究记录";b.append(left,right);b.addEventListener("click",function(){selectNode(id);results.classList.remove("show");search.value=d.name;});results.appendChild(b);});}results.classList.add("show");}
+search.addEventListener("input",function(){renderResults(search.value.trim().toLowerCase());});
+document.addEventListener("click",function(e){if(!e.target.closest(".search-wrap"))results.classList.remove("show");});
+document.getElementById("reset").addEventListener("click",function(){search.value="";results.classList.remove("show");document.querySelectorAll("[data-node].selected").forEach(function(n){n.classList.remove("selected");});});
+document.getElementById("print").addEventListener("click",function(){window.print();});
+</script>
+</body>
+</html>
